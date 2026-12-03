@@ -8,6 +8,8 @@ import Login from "./Login";
 import Overview from "./sections/Overview";
 import Events from "./sections/Events";
 import Projects from "./sections/Projects";
+import Reviews from "./sections/Reviews";
+import Applications from "./sections/Applications";
 import "./admin.css";
 
 type Session = { status: "checking" } | { status: "out" } | { status: "in"; user: AdminUser };
@@ -16,8 +18,8 @@ const SECTIONS: Record<AdminSection, (props: { go: (s: AdminSection) => void }) 
   overview: Overview,
   events: Events,
   projects: Projects,
-  reviews: Overview,
-  applications: Overview,
+  reviews: Reviews,
+  applications: Applications,
   members: Overview,
   partners: Overview,
 };
