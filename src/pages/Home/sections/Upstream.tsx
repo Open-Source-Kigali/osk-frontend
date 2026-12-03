@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { PARTNERS } from "@/constants/partners";
-import { usePartners } from "@/hooks";
 
 interface Backer {
   name: string;
@@ -11,16 +10,8 @@ interface Backer {
   since?: string | undefined;
 }
 
-const key = (name: string) => name.trim().toLowerCase();
-
 export default function Upstream() {
-  const fromCms = usePartners();
-  const curated: Backer[] = PARTNERS.map((p) => ({ name: p.name, url: p.website, logo: p.logo, initials: p.initials, note: p.collab, since: p.since }));
-  const known = new Set(curated.map((b) => key(b.name)));
-  const extra: Backer[] = fromCms
-    .filter((p) => !known.has(key(p.name)))
-    .map((p) => ({ name: p.name, url: p.websiteUrl, logo: p.logoUrl, initials: p.name.slice(0, 2).toUpperCase(), note: p.description }));
-  const backers = [...curated, ...extra];
+  const backers: Backer[] = PARTNERS.map((p) => ({ name: p.name, url: p.website, logo: p.logo, initials: p.initials, note: p.collab, since: p.since }));
 
   return (
     <section className="sec" id="partners">
