@@ -56,4 +56,14 @@ export type {
   Stats,
   StatKey,
   StatDisplay,
-} from "./stats.types";
+} from "./stats.types";export type {
+  Commit,
+  Person,
+  LedgerRepo,
+  PullRequest,
+  OpenIssue,
+  Voice,
+  LedgerStat,
+  CommitDay,
+  LedgerData,
+} from "./ledger.types";

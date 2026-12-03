@@ -3,3 +3,4 @@ export { fetchProjects } from "./projects";
 export { fetchEvents } from "./events";
 export { fetchStats } from "./stats";
 export { fetchGoodFirstIssues } from "./github";
+export { fetchLedger, peopleFrom } from "./ledger";
