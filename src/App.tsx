@@ -12,8 +12,9 @@ import Project from "./pages/projects/Projects";
 import RootLayer from "./pages/RootLayer";
 import Partners from "./pages/Partners/Partners";
 import Event from "./pages/event/Event";
-import DonatePage from "./pages/donate/DonatePage";
-const PartnersForm = lazy(() => import("./pages/PartnersForm"));
+const DonatePage = lazy(() => import("./pages/donate/DonatePage"));
+const PartnerPage = lazy(() => import("./pages/partner/PartnerPage"));
+const AdminApp = lazy(() => import("./pages/admin/AdminApp"));
 
 const wrap = (Component: ComponentType) => (
   <Suspense fallback={<Loader />}>
@@ -24,6 +25,7 @@ import ErrorPage from "./pages/ErrorPage";
 import ProjectDetails from "./pages/project-details/ProjectDetails";
 
 const router = createBrowserRouter([
+	{ path: "/admin", element: wrap(AdminApp), ErrorBoundary: ErrorPage },
 	{
 		path: "/",
 		Component: RootLayer,
@@ -38,8 +40,8 @@ const router = createBrowserRouter([
 			{ path: "/projects", Component: Project },
 			{ path: "/projects/:slug", Component: ProjectDetails },
 			{ path: "/partners", Component: Partners },
-			{ path: "/partnersform", element: wrap(PartnersForm) },
-			{ path: "/donate", Component: DonatePage },
+			{ path: "/partnersform", element: wrap(PartnerPage) },
+			{ path: "/donate", element: wrap(DonatePage) },
 		],
 	},
 ]);
