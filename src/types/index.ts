@@ -67,3 +67,15 @@ export type {
   CommitDay,
   LedgerData,
 } from "./ledger.types";
+export type {
+  AdminUser,
+  ReviewStatus,
+  ApplicationStatus,
+  AdminReview,
+  PartnerApplication,
+  AdminSection,
+  AdminEvent,
+  AdminProject,
+  AdminMember,
+  AdminPartner,
+} from "./admin.types";
