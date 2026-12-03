@@ -1,0 +1,361 @@
+/* Home page (Ledger). Scoped under .ledger so the other pages keep their own styles. One green everywhere: #1e4d34. */
+.ledger .tip {position: fixed; z-index: 90; pointer-events: none;
+  font: 500 11px/1 var(--mono, ui-monospace, monospace);
+  background: var(--ink); color: var(--bg); padding: 7px 9px; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, calc(-100% - 10px)); transition: opacity .12s;}
+.ledger .tip.on {opacity: 1;}
+.ledger [data-reveal] {opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.2,.7,.1,1), transform .9s cubic-bezier(.2,.7,.1,1);}
+.ledger [data-reveal].in {opacity: 1; transform: none;}
+@media (prefers-reduced-motion: reduce) {
+.ledger *, .ledger *::before, .ledger *::after {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
+.ledger [data-reveal] {opacity: 1; transform: none;}
+
+}
+.ledger {--green: #1e4d34;}
+.ledger[data-theme="light"] {--bg: #f0eee9; --ink: #161614; --muted: #67645d; --faint: #c9c5bc; --line: rgba(22,22,20,.1); --accent: var(--green); --beam: var(--green);
+    --g0: rgba(22,22,20,.09); --g1: rgba(30,77,52,.35); --g2: rgba(30,77,52,.55); --g3: rgba(30,77,52,.78); --g4: rgba(30,77,52,1);
+    color-scheme: light;}
+.ledger[data-theme="dark"] {--bg: #151513; --ink: #f0eee9; --muted: #9a968c; --faint: #3a3833; --line: rgba(236,233,226,.08); --accent: var(--ink);
+    --beam: rgba(240,238,233,.8); --field: .42; --g0: rgba(240,238,233,.06); --g1: rgba(30,77,52,.6); --g2: rgba(30,77,52,.75); --g3: rgba(30,77,52,.9); --g4: rgba(30,77,52,1);
+    color-scheme: dark;}
+.ledger {--sans: "Mozilla Text", system-ui, sans-serif; --head: "Mozilla Headline", "Mozilla Text", system-ui, sans-serif; --mono: var(--sans); --pad: clamp(16px, 2vw, 28px);}
+.ledger {overflow-x: clip; font: 400 16px/1.5 var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; transition: background-color .4s, color .4s;}
+.ledger a {color: inherit; text-decoration: none;}
+.ledger button {font: inherit; color: inherit; background: none; border: 0; cursor: pointer;}
+.ledger :focus-visible {outline: 2px solid var(--accent); outline-offset: 3px;}
+.ledger .legend .swatch {background: var(--green);}
+.ledger .voice-nav {display: flex; gap: 16px; align-items: center;}
+.ledger .loading {padding: 80px 0;}
+.ledger .long {font-style: normal;}
+.ledger .mono {font-size: 13px;}
+.ledger h1, .ledger h2, .ledger h3, .ledger .display, .ledger .ink, .ledger .say, .ledger .voice q, .ledger .stat b, .ledger .pillar b, .ledger .cal-head strong, .ledger .foot-lead p {font-family: var(--head);}
+.ledger .muted {color: var(--muted);}
+.ledger .wrap {max-width: 1680px; margin: 0 auto; padding: 0 var(--pad);}
+.ledger .g12 {display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));}
+.ledger {--fill: var(--green); --on-fill: #fff;}
+.ledger .moss {--bg: var(--green); --ink: #fff; --muted: rgba(255,255,255,.74); --faint: rgba(255,255,255,.3); --line: rgba(255,255,255,.14); --accent: #fff;
+    --fill: #fff; --on-fill: var(--green);
+    background: var(--bg); color: var(--ink);}
+.ledger .sr {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
+.ledger .top {position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s;}
+.ledger .top.solid {background: var(--bg); border-color: var(--line);}
+.ledger .top .g12 {height: 56px; align-items: stretch;}
+.ledger .top .cell {display: flex; align-items: center; padding: 0 14px; font-size: 14px;}
+.ledger .brand {grid-column: 1 / 4; gap: 10px; font-weight: 700; letter-spacing: -.02em;}
+.ledger .brand-mark {display: grid; grid-template-columns: repeat(3, 5px); gap: 2px;}
+.ledger .brand-mark i {width: 5px; height: 5px; background: var(--ink); opacity: .25;}
+.ledger .brand-mark i:nth-child(odd) {background: var(--accent); opacity: 1;}
+.ledger .menu {grid-column: 4 / 10; gap: 0; padding: 0 !important;}
+.ledger .menu a {height: 100%; display: flex; align-items: center; padding: 0 16px; color: var(--muted); position: relative; transition: color .2s;}
+.ledger .menu a::after {content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.1,1);}
+.ledger .menu a:hover {color: var(--ink);}
+.ledger .menu a:hover::after {transform: scaleX(1);}
+.ledger .theme {grid-column: 10 / 11; justify-content: center;}
+.ledger .theme button {display: flex; gap: 6px; align-items: center; color: var(--muted);}
+.ledger .theme button:hover {color: var(--ink);}
+.ledger .theme svg {width: 15px; height: 15px;}
+.ledger[data-theme="dark"] .sun, .ledger[data-theme="light"] .moon {display: none;}
+.ledger .join {grid-column: 11 / 13; background: var(--fill); color: var(--on-fill); justify-content: space-between; font-weight: 600; transition: background .25s;}
+.ledger .join:hover {background: var(--ink); color: var(--bg);}
+.ledger .join span {transition: transform .3s;}
+.ledger .join:hover span {transform: translateX(4px);}
+.ledger .hero {position: relative; margin-top: -57px; padding-top: 57px; min-height: max(680px, 100svh); overflow: hidden; display: flex;}
+.ledger .hero > canvas {position: absolute; inset: 0; width: 100%; height: 100%;}
+.ledger .hero-body {position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; pointer-events: none;}
+.ledger .hero-body a {pointer-events: auto;}
+.ledger .hero-main {flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(14px, 2.6svh, 48px) 0 clamp(12px, 2.4svh, 44px);}
+.ledger h1 {font-weight: 700; font-size: clamp(42px, min(7.2vw, 11.5svh), 120px); line-height: 1; letter-spacing: -.03em;}
+.ledger h1 .l2 {display: block;}
+.ledger h1 .l2 .mark {color: var(--accent);}
+.ledger .lede {width: min(25em, 100%); min-height: 4.5em; margin-top: clamp(16px, 2.8svh, 28px); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; text-wrap: balance;}
+.ledger .actions {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(18px, 2.8svh, 28px);}
+.ledger .actions .btn {gap: 28px;}
+.ledger .actions .btn:not(.solid) {background: var(--bg);}
+.ledger h1 .l1 {display: block; white-space: nowrap;}
+@keyframes word { from { opacity: 0; transform: translateY(.5em); } }
+.ledger .stats {display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding-bottom: 28px;}
+.ledger .stat {display: grid; grid-template-columns: 1fr auto; padding: 16px 14px 0;}
+.ledger .stat + .stat {border-left: 1px solid var(--line);}
+.ledger .stat:first-child {padding-left: 0;}
+.ledger .stat svg {width: 18px; height: 18px; color: var(--accent); grid-area: 1 / 2;}
+.ledger .stat b {font-size: clamp(26px, 2.8vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums;}
+.ledger .stat small {grid-column: 1 / -1; margin-top: 6px;}
+.ledger .stats {z-index: 2;}
+.ledger .hero {--bar: var(--green); container-type: inline-size;}
+.ledger .live-status {display: block; overflow-wrap: anywhere; animation: word .5s cubic-bezier(.2,.7,.1,1);}
+.ledger .live-status::before {content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .5em; border-radius: 50%; background: var(--accent); vertical-align: .1em; animation: pulse 2s ease-in-out infinite;}
+.ledger .live-status b {font-weight: 700;}
+.ledger .live-status span {display: block; color: var(--muted); font-size: .88em;}
+.ledger .live-status:hover b {text-decoration: underline; text-underline-offset: 4px;}
+@keyframes pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+.ledger .live-status, .ledger .live-status::before {animation: none;}
+ }
+.ledger .community.picked .twig {opacity: .4;}
+.ledger .btn {display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); transition: background .25s, color .25s;}
+.ledger .btn.solid {background: var(--fill); border-color: var(--fill); color: var(--on-fill);}
+.ledger .btn:hover, .ledger .actions .btn:hover {background: var(--ink); border-color: var(--ink); color: var(--bg);}
+.ledger .btn span {transition: transform .3s;}
+.ledger .btn:hover span {transform: translateX(4px);}
+.ledger .sec {position: relative; padding: clamp(72px, 9vw, 140px) 0; scroll-margin-top: 56px;}
+.ledger .sec::before {content: ""; position: absolute; inset: 0 max(var(--pad), calc((100% - 1680px) / 2 + var(--pad))); pointer-events: none;
+    border-right: 1px solid var(--faint);
+    background: linear-gradient(90deg, var(--faint) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%;
+    mask-image: radial-gradient(circle 300px at calc(var(--mx, -999px) - var(--pad)) var(--my, -999px), #000, transparent);
+    opacity: 0; transition: opacity .4s;}
+.ledger .sec:hover::before {opacity: 1;}
+.ledger .sec > .wrap {position: relative;}
+.ledger .sec > .wrap > .g12 {row-gap: 40px;}
+.ledger .meta {grid-column: 1 / 4; padding: 0 14px 0 2px; display: grid; align-content: start; gap: 6px; position: sticky; top: 88px; align-self: start;}
+.ledger .meta h2 {font-size: 15px; font-weight: 600; letter-spacing: -.01em;}
+.ledger .body {grid-column: 4 / 13; padding-left: 14px;}
+.ledger .display {font-size: clamp(36px, 5.4vw, 88px); font-weight: 700; letter-spacing: -.03em; line-height: 1;}
+.ledger .display em {color: var(--accent); font-style: normal;}
+.ledger .ink {font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; max-width: 22ch * 2;}
+.ledger .ink span {color: var(--faint); transition: color .35s;}
+.ledger .ink span.lit {color: var(--ink);}
+.ledger .pillars {display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 72px; border-top: 1px solid var(--ink);}
+.ledger .pillar {padding: 16px 16px 0 0;}
+.ledger .pillar + .pillar {padding-left: 16px; border-left: 1px solid var(--line);}
+.ledger .pillar b {display: block; font-size: 18px; letter-spacing: -.02em; margin: 24px 0 6px;}
+.ledger .pillar p {color: var(--muted); font-size: 14px; max-width: 28ch;}
+.ledger .tree + .more-row, .ledger #projects .more-row {justify-content: center; margin-top: 16px;}
+.ledger .tree-head {display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap;}
+.ledger .tree-head p {max-width: 34ch; color: var(--muted);}
+.ledger .mark {position: relative; isolation: isolate; display: inline-block; white-space: nowrap;}
+.ledger .mark svg {position: absolute; z-index: -1; overflow: visible; pointer-events: none; fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round;}
+.ledger .mark path {stroke-width: 2.6px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6,.1,.3,1);}
+.ledger .mark path + path {stroke-width: 1.6px; transition-delay: .55s; transition-duration: .6s;}
+.ledger .drawn path {stroke-dashoffset: 0;}
+.ledger .mark-under {left: -3%; width: 106%; bottom: -.2em; height: .3em;}
+.ledger .mark:has(.mark-circle) {margin-inline: .14em;}
+.ledger .mark-circle {left: -16%; width: 132%; top: -.12em; height: 1.24em;}
+.ledger .more-row {display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(32px, 4vw, 56px);}
+.ledger .more-row .btn {gap: 28px; background: var(--bg);}
+.ledger .more-row .btn.solid {background: var(--fill);}
+.ledger .who {position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; text-transform: uppercase; transition: scale .25s cubic-bezier(.3,1.5,.5,1), opacity .25s, box-shadow .2s;}
+.ledger .who::before {content: attr(data-initial);}
+.ledger .who.rest::before {content: none;}
+.ledger .who img {position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover;}
+.ledger .who:hover, .ledger .who:focus-visible {z-index: 2; scale: 1.14; box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); outline: 0;}
+.ledger .who.rest {background: var(--bg); color: var(--ink); border: 2px solid currentColor; font-size: 14px;}
+.ledger #projects h3 {font-size: clamp(26px, 2.5vw, 40px); font-weight: 650; letter-spacing: -.02em; line-height: 1.05;}
+.ledger #projects h3 a:hover {text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;}
+.ledger #projects small {font-size: 15px; color: var(--muted);}
+.ledger #projects {overflow-x: clip;}
+.ledger .tree {position: relative; list-style: none; margin-top: 40px; padding: 40px 0;}
+.ledger .tree svg {position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;}
+.ledger .tree path {fill: none; stroke-width: 2;}
+.ledger .tree .track {stroke: var(--faint); opacity: .6;}
+.ledger .tree .draw {stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1 1; transition: opacity .25s;}
+.ledger .tree .twig {stroke-width: 2;}
+.ledger .tree .focus .draw:not(.trunk, .hot) {opacity: .22;}
+.ledger .tree circle {fill: var(--accent);}
+.ledger .tree .runner {opacity: 0; offset-rotate: 0deg;}
+.ledger .tree .runner.go {animation: run 1.5s cubic-bezier(.5,.1,.4,1) infinite;}
+@keyframes run { from { offset-distance: 0%; opacity: 1; } to { offset-distance: var(--to); opacity: 1; } }
+.ledger .tree .tip-main {stroke: var(--bg); stroke-width: 4;}
+.ledger .repo {position: relative; width: 50%; min-height: 440px; display: flex; align-items: center; padding: 70px 0;}
+.ledger .repo + .repo {margin-top: -110px;}
+.ledger .repo:nth-of-type(odd) {margin-left: 50%; padding-left: 150px;}
+.ledger .repo:nth-of-type(even) {--from: -40px; padding-right: 150px; text-align: right; justify-content: flex-end;}
+.ledger .repo-link {display: block; background: var(--bg); padding: 12px; opacity: var(--p, 0); transform: translateX(calc((1 - var(--p, 0)) * var(--from, 40px)));}
+.ledger .repo-link:focus-visible {opacity: 1;}
+.ledger #projects .repo h3 {font-size: clamp(32px, 4vw, 66px); line-height: 1;}
+.ledger .repo p {margin: 12px 0; max-width: 40ch;}
+.ledger .repo:nth-of-type(even) p {margin-left: auto;}
+.ledger .crew {--face: clamp(52px, 4.8vw, 76px); position: absolute; z-index: 2; top: 50%; translate: 0 -50%; display: grid; grid-template-columns: repeat(4, var(--face)); gap: 20px clamp(16px, 1.8vw, 30px); transition: opacity .25s;}
+.ledger .crew .who {width: var(--face); height: var(--face); opacity: 0; scale: .4;}
+.ledger .crew .in, .ledger .crew .who:focus-visible {opacity: 1; scale: 1;}
+.ledger .crew .in:hover {scale: 1.14;}
+.ledger .repo:nth-of-type(odd) .crew {right: calc(100% + 120px); direction: rtl;}
+.ledger .repo:nth-of-type(even) .crew {left: calc(100% + 120px);}
+.ledger .crew .rest {direction: ltr;}
+.ledger .pv {position: absolute; z-index: 3; top: 50%; width: min(440px, calc(100% - 170px)); pointer-events: none; transform: translate(var(--mx, 0), calc(-50% + var(--my, 0px))); clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.2,.7,.1,1), transform .25s ease-out;}
+.ledger .pv img {width: 100%; height: auto; border: 1px solid var(--ink);}
+.ledger .repo:nth-of-type(odd) .pv {right: calc(100% + 120px);}
+.ledger .repo:nth-of-type(even) .pv {left: calc(100% + 120px);}
+.ledger .repo-link:hover ~ .pv, .ledger .repo-link:focus-visible ~ .pv {clip-path: inset(0);}
+.ledger .repo-link:hover ~ .pv ~ .crew {opacity: .12;}
+.ledger .strip {display: flex; gap: 6px; margin-top: 40px; height: clamp(360px, 42vw, 660px);}
+.ledger .strip img {width: 100%; height: 100%; object-fit: cover;}
+.ledger .strip button {flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .7s cubic-bezier(.2,.7,.1,1);}
+.ledger .strip .on {flex-grow: 9;}
+.ledger .say {font-size: clamp(34px, 5.6vw, 92px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; max-width: 17em;}
+.ledger .picks {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px;}
+.ledger .picks button {padding: 10px 14px; border: 1px solid var(--faint); font-size: 15px; font-weight: 600; background: var(--bg); transition: background .2s, color .2s, border-color .2s;}
+.ledger .picks button::first-letter {text-transform: uppercase;}
+.ledger .picks span {margin-left: 10px; font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums;}
+.ledger .picks button:hover:hover {border-color: var(--ink);}
+.ledger .picks [aria-pressed="true"]="true"] {background: var(--fill); border-color: var(--fill); color: var(--on-fill);}
+.ledger .say select {font: inherit; letter-spacing: inherit; line-height: 1.1; color: var(--green); max-width: 100%; field-sizing: content;
+    appearance: none; border: 0; border-radius: 0; cursor: pointer; padding: 0 .72em .06em .14em;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231e4d34' stroke-width='1.8'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") right .14em center / .42em no-repeat;
+    transition: box-shadow .25s;}
+.ledger .say select:hover, .ledger .say select:focus-visible {box-shadow: 0 .07em 0 rgba(255,255,255,.45); outline: 0;}
+.ledger .say option {font-size: 16px; letter-spacing: 0; background: var(--green); color: #fff;}
+.ledger .starts-head {display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(40px, 4.5vw, 72px); padding-bottom: 16px; border-bottom: 1px solid var(--ink);}
+.ledger .starts-head .btn {gap: 28px; white-space: nowrap;}
+.ledger .starts {list-style: none; min-height: 234px;}
+.ledger .starts a {display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; gap: 24px; align-items: center; min-height: 78px; border-bottom: 1px solid var(--line); transition: background .2s, color .2s, padding .35s cubic-bezier(.2,.7,.1,1);}
+.ledger .starts a:hover {background: #fff; color: var(--green); padding-inline: 16px;}
+.ledger .starts b {font-size: clamp(17px, 1.6vw, 24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25;}
+.ledger .starts i {font-style: normal;}
+.ledger .starts em {display: inline-block; margin-left: 6px; padding: 2px 8px; border: 1px solid currentColor; font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: 0; vertical-align: .18em; white-space: nowrap; opacity: .85;}
+.ledger .more {margin-top: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px;}
+.ledger .steps {display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: clamp(40px, 4.5vw, 72px); list-style: none; counter-reset: s;}
+.ledger .steps[hidden] {display: none;}
+.ledger .steps li {counter-increment: s; font-size: 17px; line-height: 1.4; max-width: 34ch;}
+.ledger .steps b {display: block; font-size: 20px; letter-spacing: -.02em;}
+.ledger .steps b::before {content: counter(s) ". ";}
+.ledger .cal-head {display: flex; justify-content: space-between; align-items: end; margin-top: 32px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); gap: 16px;}
+.ledger .cal-head strong {font-size: 26px; font-weight: 700; letter-spacing: -.03em;}
+.ledger .cal {display: grid; grid-template-columns: repeat(7, 1fr);}
+.ledger .cal .dow {padding: 10px 8px; color: var(--muted); border-bottom: 1px solid var(--line);}
+.ledger .day {aspect-ratio: 1.25; padding: 8px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; font: 12px var(--mono); color: var(--muted); position: relative;}
+.ledger .day:nth-child(7n) {border-right: 0;}
+.ledger .day.blank {background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px);}
+.ledger .day.today {color: var(--ink);}
+.ledger .day.today.ev::before {background: #fff;}
+.ledger .day.today::before {content: ""; position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; background: currentColor;}
+.ledger .day.ev {background: var(--green); color: #fff; cursor: default; transition: background .2s;}
+.ledger .day.ev:hover {background: var(--ink); color: var(--bg);}
+.ledger .day .what {font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em;}
+.ledger .legend {display: flex; gap: 18px; margin-top: 14px; color: var(--muted);}
+.ledger .legend i {display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;}
+.ledger .voice {margin-top: 48px; min-height: 280px;}
+.ledger .voice q {display: block; font-size: clamp(26px, 3.2vw, 48px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; quotes: none; text-indent: -.42em; transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.1,1);}
+.ledger .voice q::before {content: "\201C"; color: var(--accent);}
+.ledger .voice.swap q {opacity: 0; transform: translateY(10px);}
+.ledger .voice-foot {display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);}
+.ledger .voice-foot b {display: block; font-weight: 600;}
+.ledger .pager {display: flex; border: 1px solid var(--line);}
+.ledger .pager button {width: 44px; height: 40px;}
+.ledger .pager button + button {border-left: 1px solid var(--line);}
+.ledger .pager button:hover {background: var(--ink); color: var(--bg);}
+.ledger .night {--bg: #161614; --ink: #fff; --muted: rgba(255,255,255,.7); --faint: rgba(255,255,255,.28); --line: rgba(255,255,255,.09); --accent: #fff; --fill: #fff; --on-fill: #161614; background: var(--bg); color: var(--ink);}
+.ledger[data-theme="dark"] .night {--bg: #24231f; --on-fill: #24231f;}
+.ledger .face {position: relative; display: grid; place-items: center; container-type: inline-size; overflow: hidden; background: var(--green); aspect-ratio: 1;}
+.ledger .face::before {content: attr(data-initial); font-size: 46cqw; font-weight: 700; text-transform: uppercase;}
+.ledger .face img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;}
+.ledger .face .sharp {image-rendering: auto; opacity: 0; transition: opacity .35s;}
+.ledger a:hover > .face .sharp, .ledger a:focus-visible > .face .sharp {opacity: 1;}
+.ledger .wall {display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(36px, 4.4vw, 70px), 1fr)); grid-auto-flow: dense; gap: 5px; margin-top: 32px;}
+.ledger .wall a {grid-area: span var(--s) / span var(--s); transition: scale .25s;}
+.ledger .wall a:hover {scale: 1.06; z-index: 1;}
+.ledger .wall .face {height: 100%; border-radius: 4px;}
+.ledger .hall-tip {position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; opacity: 0; background: #fff; color: #161614; padding: 8px 10px; font-size: 14px; font-weight: 600; transition: opacity .15s;}
+.ledger .hall-tip.on {opacity: 1;}
+.ledger .issue-bar {display: flex; gap: 8px; margin-top: 48px;}
+.ledger .issue-bar label {flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--faint); background: var(--bg); transition: border-color .2s;}
+.ledger .issue-bar label:focus-within {border-color: var(--ink);}
+.ledger .issue-bar input {flex: 1; min-width: 0; height: 48px; border: 0; outline: 0; background: none; color: inherit; font: inherit;}
+.ledger .issue-bar .btn {gap: 20px; white-space: nowrap;}
+.ledger #faq .issue-bar svg, .ledger .issue-tabs svg, .ledger .issue svg {width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+.ledger .issue-box {margin-top: 16px; border: 1px solid var(--faint); background: var(--bg);}
+.ledger .issue-tabs {display: flex; gap: 24px; padding: 14px 20px; background: color-mix(in srgb, var(--ink) 5%, var(--bg));}
+.ledger .issue-tabs button {display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;}
+.ledger .issue-tabs [aria-pressed="true"] {color: var(--ink);}
+.ledger .issue-box ul {list-style: none;}
+.ledger .issue-empty {padding: 56px 20px; border-top: 1px solid var(--faint); text-align: center; font-size: 18px;}
+.ledger .issue {border-top: 1px solid var(--faint);}
+.ledger .issue h3 button {width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 16px; padding: 20px; text-align: left; transition: background .2s;}
+.ledger .issue h3 button:hover {background: color-mix(in srgb, var(--green) 8%, transparent);}
+.ledger .issue h3 .state {margin-top: 5px; color: var(--accent);}
+.ledger .ask b {font-size: clamp(20px, 1.9vw, 28px); font-weight: 680; letter-spacing: -.03em; line-height: 1.15; margin-right: 8px;}
+.ledger .ask i {display: inline-block; padding: 2px 10px; margin-right: 2px; border-radius: 99px; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--accent); font-size: 13px; font-style: normal; font-weight: 600; vertical-align: .2em;}
+.ledger[data-theme="dark"] .ask i {background: var(--green);}
+.ledger .ask small {display: block; margin-top: 6px; font-size: 14px; font-weight: 400; color: var(--muted);}
+.ledger .ask em {font-style: normal;}
+.ledger .replies {display: flex; align-items: center; gap: 6px; height: 32px; font-size: 14px; font-weight: 500; color: var(--muted);}
+.ledger .replies svg {width: 17px !important; height: 17px !important;}
+.ledger .tick {stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset .4s .1s;}
+.ledger .dot {fill: currentColor; stroke: none; transition: opacity .2s;}
+.ledger .done .tick {stroke-dashoffset: 0;}
+.ledger .done .dot {opacity: 0;}
+.ledger .thread {display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.7,.1,1);}
+.ledger .expanded .thread {grid-template-rows: 1fr;}
+.ledger .thread > div {overflow: hidden; padding: 0 20px 0 58px;}
+.ledger .thread article {border: 1px solid var(--faint); margin-top: 4px;}
+.ledger .thread header {display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--faint); font-size: 15px; background: color-mix(in srgb, var(--green) 8%, var(--bg));}
+.ledger[data-theme="dark"] .thread header {background: var(--green);}
+.ledger .thread p {padding: 18px 16px 22px; font-size: 19px; line-height: 1.5; max-width: 62ch;}
+.ledger .thread footer {overflow: visible; display: flex; align-items: center; gap: 10px; margin-left: 24px; padding: 18px 0 24px 16px; font-size: 15px; border-left: 2px solid var(--faint);}
+.ledger .thread footer svg {margin-left: -27px; background: var(--bg); color: var(--accent);}
+.ledger .thread footer > * {opacity: 0; transition: opacity .3s .1s;}
+.ledger .done .thread footer > * {opacity: 1;}
+.ledger .reopen {margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;}
+.ledger #community {position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding-top: 56px;}
+.ledger #community > .wrap {width: 100%;}
+.ledger footer video {position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; opacity: .8; mask-image: linear-gradient(transparent, #000 45%);}
+.ledger .foot-top {padding-block: clamp(24px, 4svh, 48px) clamp(24px, 4.5svh, 56px); row-gap: 32px;}
+.ledger .foot-lead {grid-column: 1 / 7;}
+.ledger .foot-lead p {font-size: clamp(26px, 2.7vw, 42px); font-weight: 650; letter-spacing: -.035em; line-height: 1.08; max-width: 15em;}
+.ledger .foot-lead .btn {width: max-content; gap: 28px; margin-top: 20px;}
+.ledger .foot-col {grid-column: span 2; display: grid; align-content: start; justify-items: start; gap: 3px; font-size: 16px;}
+.ledger .foot-col:nth-of-type(1) {grid-template-columns: auto auto; justify-content: start; column-gap: 24px;}
+.ledger .foot-col:nth-of-type(1) h3 {grid-column: 1 / -1;}
+.ledger .foot-col h3 {font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 6px;}
+.ledger .foot-col a {background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s;}
+.ledger .foot-col a:hover {background-size: 100% 1px;}
+.ledger .foot-osk {flex: 1; min-height: 0; display: grid;}
+.ledger .foot-osk > div {position: relative;}
+.ledger .foot-osk canvas {position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y;}
+.ledger .credit {display: flex; align-items: center; gap: 10px; line-height: 1.15;}
+.ledger .credit i {width: 34px; height: 25px; background: currentColor; mask: url("../../assets/ledger/increment.png") center / contain no-repeat;}
+.ledger .credit small {display: block; font-size: 12px; color: var(--muted);}
+.ledger .foot-end {display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 16px 18px; font-size: 14px;}
+.ledger .commit-tip {white-space: normal; width: max-content; max-width: min(340px, calc(100vw - 16px)); padding: 10px 12px; display: grid; gap: 5px; background: #fff; color: var(--green); line-height: 1.35;}
+.ledger .commit-tip b {font: 600 14px/1.3 var(--sans); overflow-wrap: anywhere;}
+@media (max-width: 1180px) {
+.ledger .foot-col:nth-of-type(1) {grid-template-columns: auto;}
+.ledger .menu a {padding: 0 9px; white-space: nowrap;}
+.ledger .menu a::after {left: 9px; right: 9px;}
+ }
+@media (max-width: 1180px) and (min-width: 761px) {
+
+  }
+@media (max-width: 760px) {
+.ledger #projects .more-row {justify-content: flex-start;}
+.ledger .strip button {min-width: 10px;}
+
+  }
+@media (max-width: 960px) {
+.ledger .repo:nth-of-type(n) {--from: 12px; width: 100%; min-height: 0; margin-left: 0; padding: 60px 0 70px 48px; text-align: left; flex-direction: column; align-items: flex-start; justify-content: flex-start;}
+.ledger .repo + .repo {margin-top: -50px;}
+.ledger .repo:nth-of-type(n) p {margin-left: 0;}
+.ledger .repo:nth-of-type(n) .crew {position: relative; inset: auto; translate: none; direction: ltr; margin: 16px 12px 0;}
+.ledger .pv {display: none;}
+.ledger .top .menu, .ledger .theme .mono, .ledger .join .long {display: none;}
+.ledger .brand {white-space: nowrap; padding-left: 0 !important;}
+.ledger .legend {flex-direction: column; gap: 6px;}
+.ledger .sec::before {background-size: 25% 100%;}
+.ledger .g12 {grid-template-columns: repeat(4, minmax(0,1fr));}
+.ledger .brand {grid-column: 1 / 3;}
+.ledger .theme {grid-column: 3 / 4;}
+.ledger .join {grid-column: 4 / 5;}
+.ledger .stats {grid-template-columns: repeat(2, 1fr); row-gap: 16px;}
+.ledger .stat:nth-child(odd) {padding-left: 0; border-left: 0;}
+.ledger .foot-lead {grid-column: 1 / -1; position: static; padding-left: 0;}
+.ledger #community {height: auto; min-height: 100svh;}
+.ledger .foot-top {grid-template-columns: repeat(3, auto); justify-content: space-between;}
+.ledger .foot-col:nth-of-type(1) {display: grid; grid-template-columns: auto;}
+.ledger .actions {flex-wrap: nowrap;}
+.ledger .actions .btn {gap: 12px; padding-inline: 12px; white-space: nowrap;}
+.ledger .foot-col {grid-column: auto; font-size: 15px;}
+.ledger .foot-osk {min-height: 300px;}
+.ledger .starts-head {flex-wrap: wrap;}
+.ledger .starts a {grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 16px; padding-block: 16px;}
+.ledger .starts i {grid-area: 1 / 2 / 3 / 3;}
+.ledger .meta, .ledger .body {grid-column: 1 / -1; position: static; padding: 0 2px;}
+.ledger .pillars {grid-template-columns: 1fr;}
+.ledger .pillar + .pillar {padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 16px;}
+.ledger .steps {grid-template-columns: 1fr;}
+.ledger .issue h3 button {grid-template-columns: 20px minmax(0, 1fr); padding: 16px; gap: 12px;}
+.ledger .replies {display: none;}
+.ledger .thread > div {padding: 0 16px;}
+.ledger .day {padding: 5px; aspect-ratio: .8;}
+.ledger .day .what {font-size: 9px; overflow-wrap: anywhere;}
+
+  }
+
