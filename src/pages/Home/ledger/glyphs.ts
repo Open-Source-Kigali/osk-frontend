@@ -1,7 +1,7 @@
 // w x h is one letter, s the stroke thickness, cut the corner chamfer; all in pixels.
 const OSK = {
   wide: { w: 20, h: 30, s: 5, cut: 2 },
-  narrow: { w: 6, h: 16, s: 2, cut: 1 },
+  narrow: { w: 9, h: 15, s: 2, cut: 1 },
 };
 
 export interface Slot {
