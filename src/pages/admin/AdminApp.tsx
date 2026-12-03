@@ -6,14 +6,16 @@ import { ToastProvider } from "./ui/Toast";
 import Pixels from "./ui/Pixels";
 import Login from "./Login";
 import Overview from "./sections/Overview";
+import Events from "./sections/Events";
+import Projects from "./sections/Projects";
 import "./admin.css";
 
 type Session = { status: "checking" } | { status: "out" } | { status: "in"; user: AdminUser };
 
 const SECTIONS: Record<AdminSection, (props: { go: (s: AdminSection) => void }) => React.ReactNode> = {
   overview: Overview,
-  events: Overview,
-  projects: Overview,
+  events: Events,
+  projects: Projects,
   reviews: Overview,
   applications: Overview,
   members: Overview,
