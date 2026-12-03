@@ -74,7 +74,6 @@
 .ledger h1 {font-weight: 700; font-size: clamp(42px, min(7.2vw, 11.5svh), 120px); line-height: 1; letter-spacing: -.03em;}
 .ledger h1 .l2 {display: block;}
 .ledger h1 .l2 .mark {color: var(--green);}
-.ledger[data-theme="dark"] h1 .l2 .mark {color: color-mix(in oklab, var(--green), #fff 38%);}
 .ledger .lede {width: min(25em, 100%); min-height: 4.5em; margin-top: clamp(16px, 2.8svh, 28px); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; text-wrap: balance;}
 .ledger .actions {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(18px, 2.8svh, 28px);}
 .ledger .actions .btn {gap: 28px;}
@@ -194,14 +193,18 @@
 .ledger .picks button {padding: 10px 14px; border: 1px solid var(--faint); font-size: 15px; font-weight: 600; background: var(--bg); transition: background .2s, color .2s, border-color .2s;}
 .ledger .picks button::first-letter {text-transform: uppercase;}
 .ledger .picks span {margin-left: 10px; font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums;}
-.ledger .picks button:hover:hover {border-color: var(--ink);}
-.ledger .picks [aria-pressed="true"]="true"] {background: var(--fill); border-color: var(--fill); color: var(--on-fill);}
-.ledger .say select {font: inherit; letter-spacing: inherit; line-height: 1.1; color: var(--green); max-width: 100%; field-sizing: content;
-    appearance: none; border: 0; border-radius: 0; cursor: pointer; padding: 0 .72em .06em .14em;
+.ledger .picks button:hover {border-color: var(--ink);}
+.ledger .picks [aria-pressed="true"] {background: var(--fill); border-color: var(--fill); color: var(--on-fill);}
+.ledger .choice {position: relative; display: inline-block;}
+.ledger .choice > button {font: inherit; letter-spacing: inherit; line-height: 1.1; color: var(--green); cursor: pointer; border: 0; border-radius: 0; padding: 0 .72em .06em .14em;
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231e4d34' stroke-width='1.8'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") right .14em center / .42em no-repeat;
     transition: box-shadow .25s;}
-.ledger .say select:hover, .ledger .say select:focus-visible {box-shadow: 0 .07em 0 rgba(255,255,255,.45); outline: 0;}
-.ledger .say option {font-size: 16px; letter-spacing: 0; background: var(--green); color: #fff;}
+.ledger .choice > button:hover, .ledger .choice > button:focus-visible {box-shadow: 0 .07em 0 rgba(255,255,255,.45); outline: 0;}
+.ledger .choice ul {position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 220px; margin: 0; padding: 6px; list-style: none;
+    background: #fff; color: var(--green); font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.3; box-shadow: 0 12px 32px rgba(0,0,0,.25);}
+.ledger .choice li {padding: 10px 14px; cursor: pointer; white-space: nowrap;}
+.ledger .choice li[data-active] {background: color-mix(in srgb, var(--green) 10%, #fff);}
+.ledger .choice li[aria-selected="true"] {background: var(--green); color: #fff;}
 .ledger .starts-head {display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(40px, 4.5vw, 72px); padding-bottom: 16px; border-bottom: 1px solid var(--ink);}
 .ledger .starts-head .btn {gap: 28px; white-space: nowrap;}
 .ledger .starts {list-style: none; min-height: 234px;}

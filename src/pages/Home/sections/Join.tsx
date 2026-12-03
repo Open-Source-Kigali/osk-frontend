@@ -1,9 +1,11 @@
 import { useState } from "react";
+import Choice from "./Choice";
 import type { OpenIssue } from "@/types";
 import { GITHUB_ORG, JOIN_PEOPLE, JOIN_ROLES, JOIN_STEPS } from "@/constants/ledger";
 
 type Role = (typeof JOIN_ROLES)[number]["id"];
 const FIRST = 3, STEP = 6;
+const EXPERIENCE = [{ id: "new", label: "new to this" }, { id: "been", label: "not new to this" }] as const;
 const has = (issue: OpenIssue, ...labels: string[]) => labels.some((l) => issue.labels.includes(l));
 const FITS: Record<Exclude<Role, "people">, (i: OpenIssue) => boolean> = {
   interfaces: (i) => i.repo === "osk-frontend" || has(i, "area:web", "frontend"),
@@ -36,14 +38,9 @@ export default function Join({ issues }: Props) {
       <div className="wrap">
         <h2 className="sr">Get involved</h2>
         <p className="say">I want to{" "}
-          <select value={role} onChange={(e) => pick(e.target.value as Role)} aria-label="What you want to do">
-            {JOIN_ROLES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-          </select>
+          <Choice value={role} options={JOIN_ROLES} label="What you want to do" onChange={pick} />
           {" "}and I&rsquo;m{" "}
-          <select value={isNew ? "new" : "been"} onChange={(e) => { setIsNew(e.target.value === "new"); setShowing(FIRST); }} aria-label="Your experience">
-            <option value="new">new to this</option>
-            <option value="been">not new to this</option>
-          </select>
+          <Choice value={isNew ? "new" : "been"} options={EXPERIENCE} label="Your experience" onChange={(v) => { setIsNew(v === "new"); setShowing(FIRST); }} />
         </p>
         <div className="picks" role="group" aria-label="What you want to do">
           {JOIN_ROLES.map((r) => (
