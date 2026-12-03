@@ -10,6 +10,13 @@ import Field from "../ui/Field";
 import Empty from "../ui/Empty";
 import { prepare } from "../ui/form";
 
+const repoUrl = (owner: string, name: string) => `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
+
+function readRepo(box: HTMLElement) {
+  const value = (name: string) => box.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.value.trim() ?? "";
+  return { owner: value("repoOwner"), name: value("repoName") };
+}
+
 type Editing = { mode: "closed" } | { mode: "new" } | { mode: "edit"; project: AdminProject };
 
 export default function Projects() {
@@ -19,6 +26,11 @@ export default function Projects() {
   const [editing, setEditing] = useState<Editing>({ mode: "closed" });
   const [busy, setBusy] = useState(false);
   const current = editing.mode === "edit" ? editing.project : null;
+  const [repo, setRepo] = useState({ owner: "", name: "" });
+  const open = (next: Editing) => {
+    setRepo(next.mode === "edit" ? { owner: next.project.repoOwner, name: next.project.repoName } : { owner: "Open-Source-Kigali", name: "" });
+    setEditing(next);
+  };
 
   const save = async (form: FormData) => {
     setBusy(true);
@@ -48,7 +60,7 @@ export default function Projects() {
     <>
       <header className="stage-head split">
         <div><p className="mono crumb">projects/</p><h1>Repos</h1></div>
-        <button className="primary" onClick={() => setEditing({ mode: "new" })}>Track a repo</button>
+        <button className="primary" onClick={() => open({ mode: "new" })}>Track a repo</button>
       </header>
       <ListState state={state} onRetry={reload}>
         {(projects) =>
@@ -60,7 +72,7 @@ export default function Projects() {
                 <li key={p.id} className="card">
                   <div className="card-head">
                     <span className="lang" style={{ background: p.langColor ?? "var(--muted)" }} />
-                    <b className="mono">{p.repoOwner}/<strong>{p.repoName}</strong></b>
+                    <a className="mono repo-link" href={repoUrl(p.repoOwner, p.repoName)} target="_blank" rel="noreferrer">{p.repoOwner}/<strong>{p.repoName}</strong> ↗</a>
                     <span className={`tag status-${p.status}`}>{p.status}</span>
                   </div>
                   <p>{p.tagline ?? p.ghDescription ?? "No tagline yet."}</p>
@@ -72,7 +84,7 @@ export default function Projects() {
                   </dl>
                   <div className="row-actions">
                     {p.featured && <span className="tag">featured</span>}
-                    <button className="ghost" onClick={() => setEditing({ mode: "edit", project: p })}>Edit</button>
+                    <button className="ghost" onClick={() => open({ mode: "edit", project: p })}>Edit</button>
                     <button className="ghost danger" onClick={() => remove(p)}>Untrack</button>
                   </div>
                 </li>
@@ -82,10 +94,11 @@ export default function Projects() {
         }
       </ListState>
       <Drawer title={current ? `Edit ${current.repoName}` : "Track a repo"} open={editing.mode !== "closed"} busy={busy} submitLabel={current ? "Save changes" : "Track repo"} onClose={() => setEditing({ mode: "closed" })} onSubmit={save}>
-        <div className="pair">
+        <div className="pair" onInput={(e) => setRepo(readRepo(e.currentTarget))}>
           <Field label="Owner" name="repoOwner" required defaultValue={current?.repoOwner ?? "Open-Source-Kigali"} />
           <Field label="Repo" name="repoName" required defaultValue={current?.repoName ?? ""} />
         </div>
+        {repo.name && <a className="mono repo-link" href={repoUrl(repo.owner, repo.name)} target="_blank" rel="noreferrer">github.com/{repo.owner}/{repo.name} ↗</a>}
         <Field label="Slug" name="slug" required pattern="[a-z]+(-[a-z]+)*" hint="Lowercase letters and hyphens, used in the URL" defaultValue={current?.slug ?? ""} />
         <Field label="Tagline" name="tagline" required defaultValue={current?.tagline ?? ""} />
         <div className="pair">
