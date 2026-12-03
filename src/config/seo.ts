@@ -122,18 +122,6 @@ export const PAGE_SEO: Record<string, SEOConfig> = {
     ],
     type: "website",
   },
-  donate: {
-    title: "Support the Mission",
-    description:
-      "Help keep open source alive in Rwanda. Your contribution directly funds developer workshops, cloud infrastructure, and tools for students and contributors.",
-    keywords: [
-      "donate to Open Source Kigali",
-      "support Rwanda developers",
-      "sponsor tech community",
-      "open source funding",
-    ],
-    type: "website",
-  },
   notFound: {
     title: "Page Not Found",
     description:
