@@ -16,6 +16,7 @@ import Photos from "./sections/Photos";
 import Voices from "./sections/Voices";
 import Wall from "./sections/Wall";
 import Faq from "./sections/Faq";
+import Upstream from "./sections/Upstream";
 import LedgerFooter from "./sections/LedgerFooter";
 import "./ledger.css";
 
@@ -69,6 +70,7 @@ const HomePage = () => {
       <Photos />
       <Voices voices={data?.voices ?? FALLBACK_VOICES} />
       <Wall commits={data?.commits ?? []} />
+      <Upstream />
       <Faq />
       <LedgerFooter commits={data?.commits ?? []} urlOf={urlOf} />
     </div>

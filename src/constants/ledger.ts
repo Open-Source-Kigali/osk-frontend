@@ -21,6 +21,7 @@ export const LEDGER_NAV = [
   { label: "Events", href: "#events" },
   { label: "Photos", href: "#photos" },
   { label: "Wall of fame", href: "#hall" },
+  { label: "Partners", href: "#partners" },
   { label: "FAQ", href: "#faq" },
 ];
 
