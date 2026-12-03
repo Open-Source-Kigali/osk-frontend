@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Choice from "./Choice";
-import GitGraph from "./GitGraph";
 import type { OpenIssue } from "@/types";
 import { GITHUB_ORG, JOIN_PEOPLE, JOIN_ROLES, JOIN_STEPS } from "@/constants/ledger";
 
@@ -65,7 +64,6 @@ export default function Join({ issues }: Props) {
             ))}
         </ul>
         {!meeting && list.length > showing && <button className="more" onClick={() => setShowing(showing + STEP)}>Show {Math.min(list.length - showing, STEP)} more</button>}
-        {!meeting && <GitGraph />}
         {!meeting && <ol className="steps">{JOIN_STEPS.map((s) => <li key={s.title}><b>{s.title}</b>{s.text}</li>)}</ol>}
       </div>
     </section>

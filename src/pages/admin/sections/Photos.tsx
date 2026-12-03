@@ -71,6 +71,17 @@ export default function Photos() {
     ids.splice(to, 0, id);
     void run(() => admin.reorderPhotos(ids), "Order saved");
   };
+  const importBundled = () => run(async () => {
+    for (const p of PHOTOS) {
+      const blob = await fetch(p.src).then((r) => r.blob());
+      const form = new FormData();
+      form.set("file", blob, p.src.split("/").pop() ?? "photo.jpg");
+      form.set("alt", p.alt);
+      form.set("focusX", String(p.focus[0]));
+      form.set("focusY", String(p.focus[1]));
+      await admin.addPhoto(form);
+    }
+  }, "The current photos are now editable");
   const remove = (photo: ApiPhoto) => {
     if (!window.confirm("Remove this photo from the home page? The stored image is deleted too.")) return;
     void run(() => admin.deletePhoto(photo.id), "Photo removed");
@@ -86,9 +97,17 @@ export default function Photos() {
         {(photos) => (
           <>
             {photos.length === 0 && (
-              <p className="muted small curated-note">
-                Nothing uploaded yet, so the home page shows the {PHOTOS.length} photos bundled with the site. Once you add one, only uploaded photos are shown.
-              </p>
+              <div className="bundled">
+                <p className="muted small">
+                  The home page is showing these {PHOTOS.length} photos, which ship with the site. Import them once to reorder, re-caption or delete them here. Adding a new photo without importing replaces all of them.
+                </p>
+                <button className="primary" disabled={busy} onClick={() => void importBundled()}>{busy ? "Importing…" : `Import the ${PHOTOS.length} current photos`}</button>
+                <ul className="photo-grid">
+                  {PHOTOS.map((p) => (
+                    <li key={p.src} className="card photo"><img src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: `${p.focus[0] * 100}% ${p.focus[1] * 100}%` }} /><p>{p.alt}</p></li>
+                  ))}
+                </ul>
+              </div>
             )}
             <ul className="photo-grid">
               {photos.map((p, i) => (
