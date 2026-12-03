@@ -389,3 +389,21 @@
 @media (max-width: 900px) {.ledger .upstream {grid-template-columns: repeat(2, minmax(0, 1fr));}}
 @media (max-width: 560px) {.ledger .upstream {grid-template-columns: 1fr;}}
 .ledger #projects .more-row .btn:hover {background: var(--green); border-color: var(--green); color: #fff;}
+
+.ledger .burger {display: none; position: relative; width: 40px; height: 40px; place-items: center; color: var(--ink);}
+.ledger .burger span, .ledger .burger span::before, .ledger .burger span::after {display: block; width: 20px; height: 2px; background: currentColor; transition: rotate .25s, translate .25s, background .2s;}
+.ledger .burger span {position: relative;}
+.ledger .burger span::before, .ledger .burger span::after {content: ""; position: absolute; left: 0;}
+.ledger .burger span::before {translate: 0 -6px;}
+.ledger .burger span::after {translate: 0 6px;}
+.ledger .burger[aria-expanded="true"] span {background: transparent;}
+.ledger .burger[aria-expanded="true"] span::before {translate: 0; rotate: 45deg;}
+.ledger .burger[aria-expanded="true"] span::after {translate: 0; rotate: -45deg;}
+.ledger .sheet {display: none;}
+@media (max-width: 960px) {
+.ledger .theme {gap: 4px;}
+.ledger .burger {display: grid;}
+.ledger .sheet {display: grid; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 56px); overflow-y: auto; padding: 8px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(0,0,0,.12); animation: join-in .25s cubic-bezier(.2,.7,.1,1);}
+.ledger .sheet a {padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 20px; font-weight: 600;}
+.ledger .sheet a:last-child {border-bottom: 0;}
+}

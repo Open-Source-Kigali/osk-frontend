@@ -15,6 +15,13 @@ export { BrandMark };
 
 export default function LedgerHeader({ theme, onToggleTheme }: Props) {
   const [solid, setSolid] = useState(false);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [menu]);
   useEffect(() => {
     const update = () => setSolid(window.scrollY > 24);
     update();
@@ -23,7 +30,7 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
   }, []);
 
   return (
-    <header className={`top${solid ? " solid" : ""}`}>
+    <header className={`top${solid || menu ? " solid" : ""}`}>
       <div className="wrap g12">
         <a href="#" className="cell brand"><BrandMark />Open Source Kigali</a>
         <nav className="cell menu" aria-label="Sections">
@@ -35,9 +42,17 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
             <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
             <span className="mono">theme</span>
           </button>
+          <button className="burger" aria-expanded={menu} aria-controls="sheet" aria-label={menu ? "Close sections" : "Open sections"} onClick={() => setMenu(!menu)}>
+            <span aria-hidden="true" />
+          </button>
         </div>
         <JoinMenu />
       </div>
+      {menu && (
+        <nav className="sheet" id="sheet" aria-label="Sections">
+          {LEDGER_NAV.map((l) => <a key={l.href} href={l.href} onClick={() => setMenu(false)}>{l.label}</a>)}
+        </nav>
+      )}
     </header>
   );
 }
