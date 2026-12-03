@@ -53,10 +53,19 @@
 .ledger .theme button:hover {color: var(--ink);}
 .ledger .theme svg {width: 15px; height: 15px;}
 .ledger[data-theme="dark"] .sun, .ledger[data-theme="light"] .moon {display: none;}
-.ledger .join {grid-column: 11 / 13; background: var(--fill); color: var(--on-fill); justify-content: space-between; font-weight: 600; transition: background .25s;}
-.ledger .join:hover {background: var(--ink); color: var(--bg);}
-.ledger .join span {transition: transform .3s;}
-.ledger .join:hover span {transform: translateX(4px);}
+.ledger .join {grid-column: 11 / 13; position: relative; padding: 0 !important;}
+.ledger .join > button {width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); background: var(--fill); color: var(--on-fill); font: inherit; font-weight: 600; border: 0; cursor: pointer; transition: background .25s;}
+.ledger .join > button:hover, .ledger .join > button[aria-expanded="true"] {background: var(--ink); color: var(--bg);}
+.ledger .join > button span {transition: transform .3s;}
+.ledger .join > button:hover span {transform: translateX(4px);}
+.ledger .join-menu {position: absolute; right: 0; top: 100%; width: max(100%, 320px); margin: 0; padding: 6px; list-style: none; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.18); z-index: 60; animation: join-in .25s cubic-bezier(.2,.7,.1,1);}
+@keyframes join-in {from {opacity: 0; transform: translateY(-6px);}}
+.ledger .join-menu a {display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 12px; color: var(--ink); text-decoration: none; transition: background .2s;}
+.ledger .join-menu a:hover {background: var(--g0);}
+.ledger .join-menu svg {width: 20px; height: 20px; color: var(--accent);}
+.ledger .join-menu span {display: grid;}
+.ledger .join-menu small {color: var(--muted); font-size: 13px;}
+.ledger .join-menu i {font-style: normal; color: var(--muted);}
 .ledger .hero {position: relative; margin-top: -57px; padding-top: 57px; min-height: max(680px, 100svh); overflow: hidden; display: flex;}
 .ledger .hero > canvas {position: absolute; inset: 0; width: 100%; height: 100%;}
 .ledger .hero-body {position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; pointer-events: none;}
@@ -375,3 +384,4 @@
 .ledger .open-slot .backer-since {color: var(--accent); font-weight: 600;}
 @media (max-width: 900px) {.ledger .upstream {grid-template-columns: repeat(2, minmax(0, 1fr));}}
 @media (max-width: 560px) {.ledger .upstream {grid-template-columns: 1fr;}}
+.ledger #projects .more-row .btn:hover {background: var(--green); border-color: var(--green); color: #fff;}

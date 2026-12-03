@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { LEDGER_NAV } from "@/constants/ledger";
+import JoinMenu from "./JoinMenu";
 
 interface Props {
   theme: "light" | "dark";
@@ -35,7 +36,7 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
             <span className="mono">theme</span>
           </button>
         </div>
-        <a href="#join" className="cell join"><b>Join<i className="long"> the community</i></b> <span aria-hidden="true">&rarr;</span></a>
+        <JoinMenu />
       </div>
     </header>
   );

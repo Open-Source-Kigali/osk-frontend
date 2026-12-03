@@ -25,6 +25,13 @@ export const LEDGER_NAV = [
   { label: "FAQ", href: "#faq" },
 ];
 
+export const JOIN_CHANNELS = [
+  { id: "whatsapp", label: "WhatsApp", note: "Announcements and quick chat", href: "https://chat.whatsapp.com/GimdjJcYLyyG62zpgsI0zB" },
+  { id: "discord", label: "Discord", note: "Help, pairing and project channels", href: "https://discord.com/invite/3dTFZSn6Tq" },
+  { id: "x", label: "X", note: "Event news and shipped work", href: "https://x.com/OS_kigali" },
+  { id: "github", label: "GitHub", note: "Pick an issue and open a PR", href: "https://github.com/Open-Source-Kigali" },
+] as const;
+
 export const LEDGER_COMMUNITY_LINKS = [
   { label: "GitHub", href: "https://github.com/Open-Source-Kigali" },
   { label: "Discord", href: "https://discord.com/invite/3dTFZSn6Tq" },
@@ -33,7 +40,6 @@ export const LEDGER_COMMUNITY_LINKS = [
 
 export const LEDGER_PARTNER_LINKS = [
   { label: "Become a partner", href: "/partnersform" },
-  { label: "Donate", href: "/donate" },
 ];
 
 export const PILLARS = [
