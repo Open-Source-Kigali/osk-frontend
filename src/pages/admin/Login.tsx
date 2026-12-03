@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { admin } from "@/api";
 import type { AdminUser } from "@/types";
-import Pixels from "./ui/Pixels";
+import Mark from "./ui/Mark";
 
 type Attempt = { status: "idle" } | { status: "busy" } | { status: "error"; message: string };
 
@@ -22,7 +22,7 @@ export default function Login({ onIn }: { onIn: (user: AdminUser) => void }) {
   return (
     <div className="login">
       <form onSubmit={submit} className={attempt.status === "error" ? "shake" : ""}>
-        <Pixels size={14} label="Open Source Kigali" />
+        <Mark size={12} label="Open Source Kigali" />
         <h1>git <span className="accent">auth</span> login</h1>
         <p>Maintainers only. Everyone else, the code is public.</p>
         <label className="field"><span>Email</span><input name="email" type="email" autoComplete="username" required /></label>

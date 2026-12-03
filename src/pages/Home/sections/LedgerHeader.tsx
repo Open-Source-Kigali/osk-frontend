@@ -7,9 +7,7 @@ interface Props {
 }
 
 const BrandMark = () => (
-  <span className="brand-mark" aria-hidden="true">
-    {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
-  </span>
+  <img className="brand-mark" src="/OSK-Favicon-logo.svg" alt="" aria-hidden="true" />
 );
 
 export { BrandMark };

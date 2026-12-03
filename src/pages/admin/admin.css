@@ -22,14 +22,10 @@
 .cms .ghost.danger:hover:not(:disabled) {color: var(--danger); border-color: var(--danger);}
 .cms .primary:active, .cms .ghost:active {transform: translateY(1px);}
 
-.cms .pixels {display: inline-grid; grid-template-columns: repeat(3, var(--px)); gap: calc(var(--px) / 3); vertical-align: middle;}
-.cms .pixels i {width: var(--px); height: var(--px); background: var(--ink); opacity: .22;}
-.cms .pixels i:nth-child(odd) {background: var(--accent); opacity: 1;}
+.cms .mark {display: inline-block; flex: none; vertical-align: middle;}
 .cms .boot {min-height: 100vh; display: grid; place-items: center;}
-.cms .boot .pixels i {animation: blink 1.2s infinite steps(2);}
-.cms .boot .pixels i:nth-child(3n+2) {animation-delay: .2s;}
-.cms .boot .pixels i:nth-child(3n) {animation-delay: .4s;}
-@keyframes blink {50% {opacity: .15;}}
+.cms .boot .mark {animation: spin 1.6s cubic-bezier(.6,0,.4,1) infinite;}
+@keyframes spin {to {transform: rotate(360deg);}}
 
 .cms .login {min-height: 100vh; display: grid; place-items: center; padding: 24px; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px;}
 .cms .login form {width: min(380px, 100%); display: grid; gap: 16px; padding: 36px; background: var(--panel); border: 1px solid var(--line);}

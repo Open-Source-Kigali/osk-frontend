@@ -3,7 +3,7 @@ import { admin } from "@/api";
 import type { AdminSection, AdminUser } from "@/types";
 import { ADMIN_NAV } from "@/constants/admin";
 import { ToastProvider } from "./ui/Toast";
-import Pixels from "./ui/Pixels";
+import Mark from "./ui/Mark";
 import Login from "./Login";
 import Overview from "./sections/Overview";
 import Events from "./sections/Events";
@@ -64,12 +64,12 @@ export default function AdminApp() {
   return (
     <div className="cms" data-theme={theme}>
       <ToastProvider>
-        {session.status === "checking" && <div className="boot"><Pixels size={12} label="Loading" /></div>}
+        {session.status === "checking" && <div className="boot"><Mark size={12} label="Loading" /></div>}
         {session.status === "out" && <Login onIn={(user) => setSession({ status: "in", user })} />}
         {session.status === "in" && (
           <div className="shell">
             <aside className="rail">
-              <a href="/" className="rail-brand"><Pixels size={5} /> <span>osk <em>/admin</em></span></a>
+              <a href="/" className="rail-brand"><Mark size={5} /> <span>osk <em>/admin</em></span></a>
               <nav>
                 {ADMIN_NAV.map((n) => (
                   <button key={n.id} className={n.id === section ? "on" : ""} onClick={() => go(n.id)}>

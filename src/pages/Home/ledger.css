@@ -42,9 +42,7 @@
 .ledger .top .g12 {height: 56px; align-items: stretch;}
 .ledger .top .cell {display: flex; align-items: center; padding: 0 14px; font-size: 14px;}
 .ledger .brand {grid-column: 1 / 4; gap: 10px; font-weight: 700; letter-spacing: -.02em;}
-.ledger .brand-mark {display: grid; grid-template-columns: repeat(3, 5px); gap: 2px;}
-.ledger .brand-mark i {width: 5px; height: 5px; background: var(--ink); opacity: .25;}
-.ledger .brand-mark i:nth-child(odd) {background: var(--accent); opacity: 1;}
+.ledger .brand-mark {width: 22px; height: 22px; flex: none;}
 .ledger .menu {grid-column: 4 / 10; gap: 0; padding: 0 !important;}
 .ledger .menu a {height: 100%; display: flex; align-items: center; padding: 0 16px; color: var(--muted); position: relative; transition: color .2s;}
 .ledger .menu a::after {content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.1,1);}
