@@ -1,5 +1,5 @@
 import type { ApiProject, Commit, LedgerData, LedgerRepo, OpenIssue, Person, PullRequest, Stats, Voice } from "@/types";
-import { FALLBACK_VOICES, GITHUB_ORG, REPO_PREVIEWS } from "@/constants/ledger";
+import { GITHUB_ORG, REPO_PREVIEWS } from "@/constants/ledger";
 import { apiGet } from "./client";
 
 const GITHUB = "https://api.github.com";
@@ -109,7 +109,7 @@ async function issuesOf(): Promise<OpenIssue[]> {
 
 async function voicesOf(): Promise<Voice[]> {
   const reviews = await apiGet<ApiReview[]>("/reviews");
-  return reviews.length ? reviews.map((r) => ({ quote: r.message, name: r.name, role: r.role })) : FALLBACK_VOICES;
+  return reviews.map((r) => ({ quote: r.message, name: r.name, role: r.role }));
 }
 
 const settle = async <T,>(promise: Promise<T>, fallback: T): Promise<T> => {
@@ -126,7 +126,7 @@ async function load(): Promise<LedgerData> {
     Promise.all(projects.map((p) => settle(commitsOf(p), []))),
     settle(pullsOf(), []),
     settle(issuesOf(), []),
-    settle(voicesOf(), FALLBACK_VOICES),
+    settle(voicesOf(), []),
     settle(apiGet<Stats>("/stats"), null),
   ]);
   const repos = projects.map((p, i) => repoFrom(p, perRepo[i])).sort((a, b) => b.at.localeCompare(a.at));

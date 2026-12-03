@@ -1,4 +1,3 @@
-import type { Voice } from "@/types";
 import open1 from "@/assets/images/open1.webp";
 import open2 from "@/assets/images/open2.webp";
 import open3 from "@/assets/images/open3.webp";
@@ -33,10 +32,11 @@ export const JOIN_CHANNELS = [
 ] as const;
 
 export const LEDGER_COMMUNITY_LINKS = [
-  { label: "GitHub", href: "https://github.com/Open-Source-Kigali" },
-  { label: "Discord", href: "https://discord.com/invite/3dTFZSn6Tq" },
+  ...JOIN_CHANNELS.map(({ label, href }) => ({ label: label === "X" ? "X (Twitter)" : label, href })),
   { label: "LinkedIn", href: "https://www.linkedin.com/company/open-source-kigali/" },
 ];
+
+export const GOOD_FIRST_ISSUES = `https://github.com/search?q=${encodeURIComponent('org:Open-Source-Kigali is:issue is:open label:"good first issue"')}&type=issues`;
 
 export const LEDGER_PARTNER_LINKS = [
   { label: "Become a partner", href: "/partnersform" },
@@ -70,12 +70,6 @@ export const PHOTOS = [
 ] as const;
 
 // Shown until the reviews endpoint returns approved reviews.
-export const FALLBACK_VOICES: Voice[] = [
-  { quote: "OSK gave me a clear path into open source. Within two months of joining, I had my first merged pull request on a real project. The mentorship here is unlike anything I found online.", name: "Amina Uwase", role: "Software Developer, Andela" },
-  { quote: "I came in knowing very little about collaboration. The weekly sessions and code reviews transformed how I think about software. OSK doesn't just teach you to code, it teaches you to build.", name: "Jean-Paul Hakizimana", role: "Computer Science Student, University of Rwanda" },
-  { quote: "As a designer, I wasn't sure where I fit in open source. OSK showed me that great projects need great design. I've contributed to three projects and grown my portfolio significantly.", name: "Grace Mutoni", role: "UI/UX Designer, Freelance" },
-];
-
 export const QUESTIONS = [
   { question: "Do I need prior experience?", labels: ["getting started"], answer: 'No. Issues are labelled "good first issue", onboarding is structured, and a mentor walks you through your first contribution step by step.' },
   { question: "How is this different from YouTube or Udemy?", labels: ["learning"], answer: "Courses give you knowledge. OSK gives you experience: real projects, real users, code review, and a GitHub profile that shows what you can do." },

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Commit } from "@/types";
-import { LEDGER_COMMUNITY_LINKS, LEDGER_NAV, LEDGER_PARTNER_LINKS } from "@/constants/ledger";
+import { GOOD_FIRST_ISSUES, LEDGER_COMMUNITY_LINKS, LEDGER_NAV, LEDGER_PARTNER_LINKS } from "@/constants/ledger";
 import { mountFooter } from "../ledger/footer";
 
 interface Props {
@@ -23,7 +23,7 @@ export default function LedgerFooter({ commits, urlOf }: Props) {
       <div className="wrap g12 foot-top">
         <div className="foot-lead">
           <p>Built in the open, by the people behind <span className="mark" data-mark="under">every pixel</span> below.</p>
-          <a className="btn solid" href="#join">Add your commit <span aria-hidden="true">&rarr;</span></a>
+          <a className="btn solid" href={GOOD_FIRST_ISSUES} target="_blank" rel="noopener">Find a good first issue <span aria-hidden="true">↗</span></a>
         </div>
         <nav className="foot-col" aria-label="Site"><h3>Site</h3>{LEDGER_NAV.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
         <nav className="foot-col" aria-label="Community"><h3>Community</h3>{LEDGER_COMMUNITY_LINKS.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</nav>
@@ -31,7 +31,7 @@ export default function LedgerFooter({ commits, urlOf }: Props) {
       </div>
       <div className="wrap foot-osk"><div><canvas role="img" aria-label="OSK, drawn with one pixel for each recent commit" /></div></div>
       <div className="wrap foot-end">
-        <span>{commits.length ? `${commits.length.toLocaleString("en")} recent commits. ${touch ? "Tap" : "Hover"} a pixel to see whose it is.` : ""}</span>
+        <span className="foot-note">{commits.length ? `${commits.length.toLocaleString("en")} recent commits. ${touch ? "Tap" : "Hover"} a pixel to see whose it is.` : ""}</span>
         <span className="credit" aria-label="Designed by Increment Studio, by Mukunzi"><i aria-hidden="true" /><span>Increment Studio<small>by Mukunzi</small></span></span>
       </div>
     </footer>

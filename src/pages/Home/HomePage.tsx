@@ -3,7 +3,7 @@ import type { Commit } from "@/types";
 import SEO from "@/components/SEO";
 import { PAGE_SEO } from "@/config/seo";
 import { useLedger } from "@/hooks/useLedger";
-import { FALLBACK_VOICES } from "@/constants/ledger";
+import { } from "@/constants/ledger";
 import { mountCounters, mountReveal, mountSectionLight } from "./ledger/effects";
 import { mountMarks } from "./ledger/marks";
 import LedgerHeader from "./sections/LedgerHeader";
@@ -68,7 +68,7 @@ const HomePage = () => {
       <Join issues={data?.issues ?? []} />
       <Calendar />
       <Photos />
-      <Voices voices={data?.voices ?? FALLBACK_VOICES} />
+      <Voices voices={data?.voices ?? []} />
       <Wall commits={data?.commits ?? []} />
       <Upstream />
       <Faq />
