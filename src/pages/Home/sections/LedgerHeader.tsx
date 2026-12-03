@@ -42,6 +42,7 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
             <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
             <span className="mono">theme</span>
           </button>
+          <a className="donate-link" href="/donate">Donate</a>
           <button className="burger" aria-expanded={menu} aria-controls="sheet" aria-label={menu ? "Close sections" : "Open sections"} onClick={() => setMenu(!menu)}>
             <span aria-hidden="true" />
           </button>
@@ -51,6 +52,7 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
       {menu && (
         <nav className="sheet" id="sheet" aria-label="Sections">
           {LEDGER_NAV.map((l) => <a key={l.href} href={l.href} onClick={() => setMenu(false)}>{l.label}</a>)}
+          <a href="/donate">Donate</a>
         </nav>
       )}
     </header>

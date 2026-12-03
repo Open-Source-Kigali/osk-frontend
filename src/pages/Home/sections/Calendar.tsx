@@ -30,7 +30,7 @@ export default function Calendar() {
               const session = date.getUTCDay() === WEDNESDAY;
               const body = <><span>{String(k + 1).padStart(2, "0")}</span><span className="what">{event?.title ?? (session ? "Weekly session" : "")}</span></>;
               const className = `day${session || event ? " ev" : ""}${+date === +now ? " today" : ""}`;
-              return event ? <a className={className} key={k} href="/events">{body}</a> : <div className={className} key={k}>{body}</div>;
+              return event ? <a className={className} key={k} href="/#events">{body}</a> : <div className={className} key={k}>{body}</div>;
             })}
             {Array.from({ length: (7 - ((first + length) % 7)) % 7 }, (_, i) => <span className="day blank" key={`a${i}`} />)}
           </div>

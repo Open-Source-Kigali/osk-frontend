@@ -40,6 +40,7 @@ export const GOOD_FIRST_ISSUES = `https://github.com/search?q=${encodeURICompone
 
 export const LEDGER_PARTNER_LINKS = [
   { label: "Become a partner", href: "/partnersform" },
+  { label: "Donate", href: "/donate" },
 ];
 
 export const PILLARS = [
