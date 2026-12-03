@@ -43,10 +43,10 @@
 .ledger .top .cell {display: flex; align-items: center; padding: 0 14px; font-size: 14px;}
 .ledger .brand {grid-column: 1 / 4; gap: 10px; font-weight: 700; letter-spacing: -.02em;}
 .ledger .brand-mark {width: 22px; height: 22px; flex: none;}
-.ledger .menu {grid-column: 4 / 9; gap: 0; padding: 0 !important;}
+.ledger .menu {grid-column: 4 / 10; gap: 0; padding: 0 !important;}
 .ledger .menu a {white-space: nowrap; height: 100%; display: flex; align-items: center; padding: 0 16px; color: var(--muted); position: relative; transition: color .2s;}
 .ledger .menu a:hover {color: var(--ink);}
-.ledger .theme {grid-column: 9 / 11; justify-content: flex-end;}
+.ledger .theme {grid-column: 10 / 11; justify-content: center;}
 .ledger .theme button {display: flex; gap: 6px; align-items: center; color: var(--muted);}
 .ledger .theme button:hover {color: var(--ink);}
 .ledger .theme svg {width: 15px; height: 15px;}
@@ -398,7 +398,7 @@
 .ledger .burger[aria-expanded="true"] span::before {translate: 0; rotate: 45deg;}
 .ledger .burger[aria-expanded="true"] span::after {translate: 0; rotate: -45deg;}
 .ledger .sheet {display: none;}
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
 .ledger .top .menu {display: none;}
 .ledger .theme {gap: 4px;}
 .ledger .join .long {display: none;}
@@ -456,8 +456,6 @@
 }
 
 
-.ledger .menu {grid-column: 3 / 10;}
-.ledger .theme {grid-column: 10 / 11; justify-content: center;}
 .ledger .theme .mono {display: none;}
 .ledger .menu a .nav-pen {position: absolute; left: 10%; width: 80%; top: calc(50% + .8em); height: 6px; overflow: visible; fill: none; stroke: var(--green); stroke-linecap: round; pointer-events: none;}
 .ledger[data-theme="dark"] .menu a .nav-pen, .ledger[data-theme="dark"] .heart {stroke: color-mix(in oklab, var(--green), #fff 38%);}
@@ -470,7 +468,8 @@
 .ledger .donate-link:hover .heart {scale: 1.25;}
 .ledger .sheet .donate-link {display: flex; align-items: center; gap: 10px;}
 .ledger .sheet .heart {width: 18px; height: 18px;}
-@media (max-width: 1280px) {.ledger .menu a {padding: 0 8px; font-size: 13px;} .ledger .join .long {display: none;}}
+@media (max-width: 1560px) {.ledger .menu a {padding: 0 10px;}}
+@media (max-width: 1280px) {.ledger .menu a {padding: 0 7px; font-size: 13px;} .ledger .join .long {display: none;}}
 
 .ledger .git-graph {position: relative; height: 40px; margin-top: clamp(40px, 4.5vw, 72px);}
 .ledger .git-graph svg {display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor;}
