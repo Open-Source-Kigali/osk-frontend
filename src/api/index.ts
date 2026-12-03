@@ -6,3 +6,4 @@ export { fetchGoodFirstIssues } from "./github";
 export { fetchLedger, peopleFrom } from "./ledger";
 export { admin } from "./admin";
 export { recordVisit } from "./visits";
+export { fetchPhotos } from "./photos";

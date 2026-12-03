@@ -8,6 +8,7 @@ export const ADMIN_NAV: { id: AdminSection; label: string; hint: string }[] = [
   { id: "applications", label: "Partner inbox", hint: "board" },
   { id: "members", label: "Members", hint: "contributors" },
   { id: "partners", label: "Partners", hint: "sponsors" },
+  { id: "photos", label: "Photos", hint: "home page" },
 ];
 
 export const APPLICATION_COLUMNS: ApplicationStatus[] = ["Pending", "Contacted", "Approved", "Rejected"];

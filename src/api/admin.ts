@@ -1,4 +1,4 @@
-import type { AdminInsights, AdminEvent, AdminMember, AdminPartner, AdminProject, AdminReview, AdminUser, ApplicationStatus, PartnerApplication, ReviewStatus } from "@/types";
+import type { AdminInsights, AdminEvent, AdminMember, AdminPartner, AdminProject, AdminReview, AdminUser, ApiPhoto, ApplicationStatus, PartnerApplication, ReviewStatus } from "@/types";
 import { safetyFetchApi } from "@/lib/api";
 import { BASE_URL } from "./client";
 
@@ -58,5 +58,10 @@ export const admin = {
   deleteMember: (id: string) => write<null>("DELETE", `/members/${id}`),
 
   partners: () => call<AdminPartner[]>("/partners"),
+  photos: () => call<ApiPhoto[]>("/photos"),
+  addPhoto: (form: FormData) => write<ApiPhoto>("POST", "/photos", form),
+  updatePhoto: (id: string, body: Partial<Pick<ApiPhoto, "alt" | "focusX" | "focusY">>) => write<ApiPhoto>("PATCH", `/photos/${id}`, body),
+  reorderPhotos: (ids: string[]) => write<ApiPhoto[]>("PUT", "/photos/order", { ids }),
+  deletePhoto: (id: string) => write<null>("DELETE", `/photos/${id}`),
   deletePartner: (id: string) => write<null>("DELETE", `/partners/${id}`),
 };

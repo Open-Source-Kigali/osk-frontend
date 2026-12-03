@@ -12,6 +12,7 @@ import Reviews from "./sections/Reviews";
 import Applications from "./sections/Applications";
 import Members from "./sections/Members";
 import Partners from "./sections/Partners";
+import Photos from "./sections/Photos";
 import "./admin.css";
 
 type Session = { status: "checking" } | { status: "out" } | { status: "in"; user: AdminUser };
@@ -24,6 +25,7 @@ const SECTIONS: Record<AdminSection, (props: { go: (s: AdminSection) => void }) 
   applications: Applications,
   members: Members,
   partners: Partners,
+  photos: Photos,
 };
 
 function sectionFromHash(): AdminSection {

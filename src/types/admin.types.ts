@@ -39,7 +39,7 @@ export interface PartnerApplication {
   createdAt: string;
 }
 
-export type AdminSection = "overview" | "events" | "projects" | "reviews" | "applications" | "members" | "partners";
+export type AdminSection = "overview" | "events" | "projects" | "reviews" | "applications" | "members" | "partners" | "photos";
 
 export type AdminEvent = ApiEvent;
 export type AdminProject = ApiProject;
@@ -89,4 +89,13 @@ export interface AdminInsights {
     lastSyncedAt: string | null;
   };
   generatedAt: string;
+}
+
+export interface ApiPhoto {
+  id: string;
+  imageUrl: string;
+  alt: string;
+  focusX: number;
+  focusY: number;
+  position: number;
 }

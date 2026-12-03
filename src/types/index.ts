@@ -80,4 +80,5 @@ export type {
   AdminProject,
   AdminMember,
   AdminPartner,
+  ApiPhoto,
 } from "./admin.types";
