@@ -14,6 +14,7 @@ import Partners from "./pages/Partners/Partners";
 import Event from "./pages/event/Event";
 import DonatePage from "./pages/donate/DonatePage";
 const PartnersForm = lazy(() => import("./pages/PartnersForm"));
+const AdminApp = lazy(() => import("./pages/admin/AdminApp"));
 
 const wrap = (Component: ComponentType) => (
   <Suspense fallback={<Loader />}>
@@ -24,6 +25,7 @@ import ErrorPage from "./pages/ErrorPage";
 import ProjectDetails from "./pages/project-details/ProjectDetails";
 
 const router = createBrowserRouter([
+	{ path: "/admin", element: wrap(AdminApp), ErrorBoundary: ErrorPage },
 	{
 		path: "/",
 		Component: RootLayer,

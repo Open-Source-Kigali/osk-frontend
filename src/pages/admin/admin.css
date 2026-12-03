@@ -1,0 +1,196 @@
+.cms {--green: #1e4d34; --danger: #a3341f; --sans: "Mozilla Text", system-ui, sans-serif; --head: "Mozilla Headline", "Mozilla Text", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;}
+.cms[data-theme="light"] {--bg: #f0eee9; --panel: #f7f6f2; --ink: #161614; --muted: #67645d; --faint: #c9c5bc; --line: rgba(22,22,20,.1); --accent: var(--green); --fill: var(--green); --on-fill: #fff;}
+.cms[data-theme="dark"] {--bg: #151513; --panel: #1b1b19; --ink: #f0eee9; --muted: #9a968c; --faint: #3a3833; --line: rgba(236,233,226,.08); --accent: #f0eee9; --fill: #f0eee9; --on-fill: #151513; --danger: #e0806b;}
+.cms {min-height: 100vh; font: 400 15px/1.5 var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s;}
+.cms *, .cms *::before, .cms *::after {box-sizing: border-box;}
+.cms h1, .cms h2 {font-family: var(--head); font-weight: 600; margin: 0; letter-spacing: -.02em;}
+.cms a {color: inherit;}
+.cms button, .cms input, .cms select, .cms textarea {font: inherit; color: inherit;}
+.cms button {cursor: pointer; background: none; border: 0;}
+.cms button:disabled {cursor: progress; opacity: .55;}
+.cms :focus-visible {outline: 2px solid var(--accent); outline-offset: 2px;}
+.cms .mono {font-family: var(--mono); font-size: .82em;}
+.cms .muted {color: var(--muted);}
+.cms .accent {color: var(--accent);}
+.cms .row {display: flex; gap: 8px; flex-wrap: wrap; align-items: center;}
+
+.cms .primary, .cms .ghost {display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid transparent; text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .1s;}
+.cms .primary {background: var(--fill); color: var(--on-fill); font-weight: 600;}
+.cms .primary:hover:not(:disabled) {background: var(--ink); color: var(--bg);}
+.cms .ghost {border-color: var(--line); color: var(--muted);}
+.cms .ghost:hover:not(:disabled) {color: var(--ink); border-color: var(--ink);}
+.cms .ghost.danger:hover:not(:disabled) {color: var(--danger); border-color: var(--danger);}
+.cms .primary:active, .cms .ghost:active {transform: translateY(1px);}
+
+.cms .pixels {display: inline-grid; grid-template-columns: repeat(3, var(--px)); gap: calc(var(--px) / 3); vertical-align: middle;}
+.cms .pixels i {width: var(--px); height: var(--px); background: var(--ink); opacity: .22;}
+.cms .pixels i:nth-child(odd) {background: var(--accent); opacity: 1;}
+.cms .boot {min-height: 100vh; display: grid; place-items: center;}
+.cms .boot .pixels i {animation: blink 1.2s infinite steps(2);}
+.cms .boot .pixels i:nth-child(3n+2) {animation-delay: .2s;}
+.cms .boot .pixels i:nth-child(3n) {animation-delay: .4s;}
+@keyframes blink {50% {opacity: .15;}}
+
+.cms .login {min-height: 100vh; display: grid; place-items: center; padding: 24px; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px;}
+.cms .login form {width: min(380px, 100%); display: grid; gap: 16px; padding: 36px; background: var(--panel); border: 1px solid var(--line);}
+.cms .login h1 {font-size: 34px; margin-top: 8px;}
+.cms .login p {margin: -8px 0 4px; color: var(--muted);}
+.cms .login .primary {justify-content: center; height: 44px;}
+.cms .login-error {color: var(--danger); margin: 0 !important;}
+.cms .login-back {font-size: 13px; color: var(--muted); text-align: center;}
+.cms .shake {animation: shake .4s;}
+@keyframes shake {20%, 60% {transform: translateX(-6px);} 40%, 80% {transform: translateX(6px);}}
+
+.cms .field {display: grid; gap: 6px;}
+.cms .field > span {font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted);}
+.cms .field input:not([type="checkbox"]), .cms .field select, .cms .field textarea, .cms .search, .cms .ticket select {width: 100%; min-height: 40px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; transition: border-color .2s;}
+.cms .field textarea {resize: vertical;}
+.cms .field input:focus, .cms .field select:focus, .cms .field textarea:focus, .cms .search:focus {outline: none; border-color: var(--accent);}
+.cms .field input[type="file"] {padding: 7px;}
+.cms .field small {font-size: 12px; color: var(--muted);}
+.cms .field.check {grid-template-columns: auto 1fr; align-items: center;}
+.cms .field.check span {order: 2; font-size: 14px; font-weight: 400; color: var(--ink); letter-spacing: 0;}
+.cms .field.check input {width: 18px; height: 18px; accent-color: var(--green);}
+.cms .pair {display: grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+
+.cms .shell {display: grid; grid-template-columns: 248px 1fr; min-height: 100vh;}
+.cms .rail {position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; border-right: 1px solid var(--line); padding: 20px 14px;}
+.cms .rail-brand {display: flex; align-items: center; gap: 10px; padding: 0 8px 24px; text-decoration: none; font-family: var(--head); font-size: 18px; font-weight: 600;}
+.cms .rail-brand em {font-style: normal; color: var(--muted); font-weight: 400;}
+.cms .rail nav {display: grid; gap: 2px;}
+.cms .rail nav button {display: flex; justify-content: space-between; align-items: baseline; padding: 9px 10px; text-align: left; color: var(--muted); border-left: 2px solid transparent; transition: color .2s, background .2s, border-color .2s;}
+.cms .rail nav button small {opacity: 0; transition: opacity .2s;}
+.cms .rail nav button:hover {color: var(--ink); background: var(--line);}
+.cms .rail nav button:hover small, .cms .rail nav button.on small {opacity: .7;}
+.cms .rail nav button.on {color: var(--ink); font-weight: 600; border-left-color: var(--accent); background: var(--line);}
+.cms .rail-foot {margin-top: auto; display: grid; gap: 12px; padding: 14px 8px 0; border-top: 1px solid var(--line);}
+.cms .whoami {display: grid;}
+.cms .whoami small {color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis;}
+.cms .rail-actions {display: flex; gap: 6px;}
+.cms .rail-actions .ghost {height: 30px; padding: 0 10px; font-size: 13px;}
+
+.cms .stage {padding: clamp(24px, 4vw, 56px); max-width: 1180px; width: 100%; animation: rise .45s cubic-bezier(.2,.7,.1,1);}
+@keyframes rise {from {opacity: 0; transform: translateY(8px);}}
+.cms .stage-head {margin-bottom: 28px;}
+.cms .stage-head.split {display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap;}
+.cms .stage-head h1 {font-size: clamp(36px, 5vw, 60px); line-height: 1;}
+.cms .crumb {color: var(--muted); margin: 0 0 10px;}
+.cms .lede {color: var(--muted); max-width: 60ch; margin: 12px 0 0; font-size: 17px;}
+.cms .search {width: 280px;}
+
+.cms .tallies {display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-bottom: 32px;}
+.cms .tally {display: grid; gap: 4px; align-content: start; min-height: 150px; padding: 20px; text-align: left; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s;}
+.cms .tally b {font-family: var(--head); font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -.03em;}
+.cms .tally span {color: var(--muted);}
+.cms .tally small {margin-top: auto; color: var(--accent); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s;}
+.cms .tally:hover {background: var(--panel);}
+.cms .tally:hover small {opacity: 1; transform: none;}
+.cms .tally.ghosted {background: linear-gradient(90deg, transparent, var(--line), transparent) 0 0 / 200% 100%; animation: shimmer 1.4s infinite linear;}
+@keyframes shimmer {to {background-position: -200% 0;}}
+
+.cms .panel {padding: 24px; border: 1px solid var(--line); background: var(--panel);}
+.cms .panel h2 {font-size: 22px;}
+.cms .panel p {color: var(--muted); margin: 6px 0 16px;}
+
+.cms .rows {list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line);}
+.cms .rows li {display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); transition: background .2s;}
+.cms .rows li:hover {background: var(--panel);}
+.cms .rows li.past {opacity: .55;}
+.cms .row-main {display: grid; min-width: 0;}
+.cms .row-main b {display: flex; gap: 8px; align-items: center; flex-wrap: wrap;}
+.cms .row-main small {color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.cms .row-actions {display: flex; gap: 6px; align-items: center; opacity: .35; transition: opacity .2s;}
+.cms .rows li:hover .row-actions, .cms .card:hover .row-actions, .cms .row-actions:focus-within {opacity: 1;}
+.cms .date-chip {display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); line-height: 1;}
+.cms .date-chip b {font-family: var(--head); font-size: 22px;}
+.cms .date-chip small {font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .06em;}
+.cms .avatar {width: 36px; height: 36px; border-radius: 50%; background: var(--line);}
+.cms .tag {display: inline-block; font: 500 11px/1 var(--mono); padding: 4px 7px; border: 1px solid var(--line); color: var(--muted);}
+.cms .status-active, .cms .level-advanced {color: var(--accent); border-color: currentColor;}
+.cms .levels {display: flex; gap: 18px; color: var(--muted); margin: -12px 0 20px;}
+
+.cms .cards {list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;}
+.cms .card {display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s, transform .2s;}
+.cms .card:hover {border-color: var(--faint); transform: translateY(-2px);}
+.cms .card-head {display: flex; gap: 10px; align-items: center;}
+.cms .card-head .tag {margin-left: auto;}
+.cms .card p {margin: 0; color: var(--muted); flex: 1;}
+.cms .lang {width: 10px; height: 10px; border-radius: 50%; flex: none;}
+.cms .logo {width: 36px; height: 36px; object-fit: contain; background: #fff; border: 1px solid var(--line);}
+.cms .card dl {display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--line); padding-top: 12px;}
+.cms .card dt {color: var(--muted); font-size: 11px;}
+.cms .card dd {margin: 0; font-size: 16px; color: var(--ink);}
+.cms .card .row-actions {justify-content: flex-end;}
+.cms .card .row-actions .tag {margin-right: auto;}
+
+.cms .tabs {display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px;}
+.cms .tabs button {padding: 10px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;}
+.cms .tabs button.on {color: var(--ink); font-weight: 600; border-bottom-color: var(--accent);}
+.cms .pulls {list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;}
+.cms .pulls li {display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: start; transition: opacity .3s, transform .3s;}
+.cms .pulls li.leaving {opacity: 0; transform: translateX(24px);}
+.cms .pulls img {width: 44px; height: 44px; border-radius: 50%; background: var(--line);}
+.cms .pull-body {border: 1px solid var(--line); background: var(--panel); padding: 16px 18px; position: relative;}
+.cms .pull-body::before {content: ""; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; background: var(--panel); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg);}
+.cms .pull-meta {margin: 0 0 8px; font-size: 14px;}
+.cms .pull-meta a {text-decoration: none;}
+.cms .pull-body blockquote {margin: 0 0 14px; font-family: var(--head); font-size: 19px; line-height: 1.4;}
+.cms .state {font: 600 11px/1 var(--mono); padding: 6px 9px; border-radius: 99px; background: var(--line); color: var(--muted);}
+.cms .state-pending {background: var(--green); color: #fff;}
+.cms .state-approved {background: var(--ink); color: var(--bg);}
+
+.cms .board {display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px;}
+.cms .column {display: flex; flex-direction: column; gap: 8px; min-height: 360px; padding: 12px; background: var(--panel); border: 1px dashed transparent; transition: border-color .2s, background .2s;}
+.cms .column.over {border-color: var(--accent); background: var(--line);}
+.cms .column h2 {font-size: 15px; display: flex; justify-content: space-between; padding: 4px 4px 8px;}
+.cms .column-empty {color: var(--faint); text-align: center; padding: 24px 0;}
+.cms .ticket {background: var(--bg); border: 1px solid var(--line); cursor: grab; transition: box-shadow .2s;}
+.cms .ticket:active {cursor: grabbing;}
+.cms .ticket:hover {box-shadow: 0 2px 0 var(--faint);}
+.cms .ticket-head {display: flex; gap: 10px; align-items: center; width: 100%; padding: 12px; text-align: left;}
+.cms .ticket-head img {width: 32px; height: 32px; object-fit: contain; background: #fff; border: 1px solid var(--line); flex: none;}
+.cms .ticket-head span {display: grid; min-width: 0;}
+.cms .ticket-head small {color: var(--muted); font-size: 12px;}
+.cms .ticket-body {padding: 0 12px 12px; font-size: 13px; border-top: 1px solid var(--line);}
+.cms .ticket-body p {color: var(--muted);}
+.cms .ticket-body dl {display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 12px;}
+.cms .ticket-body dt {color: var(--muted);}
+.cms .ticket-body dd {margin: 0; overflow-wrap: anywhere;}
+.cms .ticket select {width: auto; min-height: 32px; padding: 4px 8px;}
+
+.cms .empty {display: grid; justify-items: center; gap: 10px; text-align: center; padding: 64px 16px; border: 1px dashed var(--line);}
+.cms .empty p {margin: 0; color: var(--muted);}
+.cms .skeleton {display: grid; gap: 8px;}
+.cms .skeleton i {height: 64px; background: linear-gradient(90deg, var(--line), transparent, var(--line)) 0 0 / 200% 100%; animation: shimmer 1.4s infinite linear;}
+
+.cms .drawer {margin: 0 0 0 auto; height: 100vh; max-height: none; width: min(520px, 100vw); padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--bg); color: var(--ink);}
+.cms .drawer[open] {animation: slide .35s cubic-bezier(.2,.7,.1,1);}
+.cms .drawer::backdrop {background: rgba(10,10,9,.35); backdrop-filter: blur(2px);}
+@keyframes slide {from {transform: translateX(40px); opacity: 0;}}
+.cms .drawer form {display: flex; flex-direction: column; height: 100%;}
+.cms .drawer header, .cms .drawer footer {display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 18px 24px; border-bottom: 1px solid var(--line);}
+.cms .drawer header h2 {font-size: 22px;}
+.cms .drawer footer {border-top: 1px solid var(--line); border-bottom: 0; justify-content: flex-end;}
+.cms .drawer-body {flex: 1; overflow-y: auto; display: grid; gap: 16px; align-content: start; padding: 24px;}
+
+.cms .toasts {position: fixed; right: 20px; bottom: 20px; z-index: 50; display: grid; gap: 8px; list-style: none; margin: 0; padding: 0;}
+.cms .toast {display: flex; gap: 10px; align-items: center; max-width: 380px; padding: 12px 14px; background: var(--ink); color: var(--bg); font-size: 14px; animation: rise .3s cubic-bezier(.2,.7,.1,1);}
+.cms .toast-hash {font-size: 11px; padding: 3px 6px; background: var(--green); color: #fff;}
+.cms .toast.error .toast-hash {background: var(--danger);}
+
+@media (max-width: 860px) {
+  .cms .shell {grid-template-columns: 1fr;}
+  .cms .rail {position: static; height: auto; padding: 12px;}
+  .cms .rail-brand {padding-bottom: 12px;}
+  .cms .rail nav {display: flex; overflow-x: auto;}
+  .cms .rail nav button {white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent;}
+  .cms .rail nav button.on {border-bottom-color: var(--accent);}
+  .cms .rail nav button small {display: none;}
+  .cms .rail-foot {margin-top: 12px; grid-auto-flow: column; justify-content: space-between; align-items: center;}
+  .cms .rows li {grid-template-columns: auto 1fr; }
+  .cms .rows li > .mono, .cms .rows li > .tag {display: none;}
+  .cms .row-actions {opacity: 1; grid-column: 1 / -1; justify-content: flex-end;}
+  .cms .pair {grid-template-columns: 1fr;}
+  .cms .search {width: 100%;}
+}
+@media (prefers-reduced-motion: reduce) {.cms *, .cms *::before, .cms *::after {animation: none !important; transition: none !important;}}
