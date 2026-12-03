@@ -3,14 +3,7 @@ import type { FormEvent } from "react";
 import SEO from "@/components/SEO";
 import LedgerShell from "../Home/LedgerShell";
 import PageFooter from "../Home/sections/PageFooter";
-
-const CONTACT = "contact@oskigali.org";
-const AMOUNTS = [10, 25, 50, 100, 250];
-const FUNDS = [
-  { title: "Meetups", text: "Venue, wifi and food for the people who show up to build." },
-  { title: "Contributor tools", text: "Hosting, domains and subscriptions the projects run on." },
-  { title: "Workshops", text: "Training kit for first-time contributors." },
-];
+import { DONATE_AMOUNTS as AMOUNTS, DONATE_CONTACT as CONTACT, DONATE_FUNDS as FUNDS } from "@/constants/donate";
 
 export default function DonatePage() {
   const [amount, setAmount] = useState<number | null>(25);
