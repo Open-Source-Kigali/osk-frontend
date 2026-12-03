@@ -45,3 +45,48 @@ export type AdminEvent = ApiEvent;
 export type AdminProject = ApiProject;
 export type AdminMember = ApiMember;
 export type AdminPartner = ApiPartner;
+
+export interface TrafficDay {
+  date: string;
+  visits: number;
+  visitors: number;
+}
+
+export interface AdminInsights {
+  traffic: {
+    today: number;
+    last7: number;
+    last30: number;
+    previous30: number;
+    visitorDays30: number;
+    mobileShare: number;
+    daily: TrafficDay[];
+    topPages: { path: string; visits: number }[];
+    topReferrers: { host: string; visits: number }[];
+  };
+  community: {
+    members: number;
+    newMembers30: number;
+    previousNewMembers30: number;
+    byLevel: Partial<Record<"beginner" | "intermediate" | "advanced", number>>;
+  };
+  inbox: {
+    pendingReviews: number;
+    pendingApplications: number;
+    applicationsByStatus: Partial<Record<ApplicationStatus, number>>;
+    oldestPendingApplicationDays: number | null;
+  };
+  events: {
+    upcoming: { id: string; title: string; date: string; registered: number; capacity: number | null }[];
+    daysSinceLastEvent: number | null;
+  };
+  projects: {
+    total: number;
+    stars: number;
+    openIssues: number;
+    pullRequests: number;
+    stale: { repoName: string; pushedAt: string | null }[];
+    lastSyncedAt: string | null;
+  };
+  generatedAt: string;
+}

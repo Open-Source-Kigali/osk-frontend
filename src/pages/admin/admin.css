@@ -190,3 +190,58 @@
   .cms .search {width: 100%;}
 }
 @media (prefers-reduced-motion: reduce) {.cms *, .cms *::before, .cms *::after {animation: none !important; transition: none !important;}}
+
+.cms .small {font-size: 13px;}
+.cms .sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+.cms .todo {margin-bottom: 20px; border: 1px solid var(--line); background: var(--panel);}
+.cms .todo h2 {font-size: 15px; padding: 14px 20px; border-bottom: 1px solid var(--line);}
+.cms .todo > p {padding: 14px 20px; margin: 0;}
+.cms .todo ul {list-style: none; margin: 0; padding: 0;}
+.cms .todo li {display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line);}
+.cms .todo li:last-child {border-bottom: 0;}
+.cms .todo li b {font-family: var(--head); font-size: 26px; line-height: 1; color: var(--accent);}
+.cms .todo li .ghost {height: 30px; font-size: 13px;}
+
+.cms .panel {margin-bottom: 0;}
+.cms .panel h2 {font-size: 17px;}
+.cms .panel p {margin: 4px 0 0;}
+.cms .panel-head {display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;}
+.cms .hero-num {display: grid; justify-items: end; gap: 2px;}
+.cms .hero-num b {font-family: var(--head); font-size: 44px; line-height: 1; letter-spacing: -.03em;}
+.cms .hero-num.small b {font-size: 32px;}
+.cms .delta {font: 500 12px/1.4 var(--mono); color: var(--muted);}
+.cms .delta.up {color: var(--accent);}
+.cms .traffic {margin-bottom: 20px;}
+.cms .kpis {display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 18px; border-top: 1px solid var(--line);}
+.cms .kpis div {padding: 12px 0 0;}
+.cms .kpis dt {font-size: 12px; color: var(--muted);}
+.cms .kpis dd {margin: 2px 0 0; font-family: var(--head); font-size: 24px; font-weight: 600;}
+.cms .panels {display: grid; grid-template-columns: 1fr 1fr; gap: 20px;}
+.cms .panel.wide {grid-column: 1 / -1;}
+.cms .panel.wide .kpis {margin: 0;}
+
+.cms .chart {position: relative;}
+.cms .chart svg {width: 100%; height: auto; display: block; overflow: visible;}
+.cms .chart .grid {stroke: var(--line); stroke-width: 1;}
+.cms .chart .tick {font: 11px var(--mono); fill: var(--muted);}
+.cms .chart .bar {fill: var(--accent); opacity: .85; transition: opacity .15s;}
+.cms .chart .bar.on {opacity: 1;}
+.cms .chart:hover .bar:not(.on) {opacity: .45;}
+.cms .chart-tip {position: absolute; top: -8px; transform: translate(-50%, -100%); display: grid; gap: 2px; padding: 8px 10px; background: var(--ink); color: var(--bg); font-size: 12px; white-space: nowrap; pointer-events: none;}
+
+.cms .barlist {list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px;}
+.cms .barlist li {position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; font-size: 14px;}
+.cms .barlist i {position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: .12; border-radius: 0 4px 4px 0;}
+.cms .barlist span, .cms .barlist b {position: relative;}
+.cms .barlist b {font-weight: 600;}
+
+.cms .upcoming {list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px;}
+.cms .upcoming li {display: grid; gap: 6px;}
+.cms .upcoming li > div:first-child {display: flex; justify-content: space-between; gap: 12px;}
+.cms .meter {position: relative; height: 22px; background: var(--line);}
+.cms .meter i {position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: .85;}
+.cms .meter small {position: absolute; right: 8px; top: 3px;}
+@media (max-width: 860px) {
+  .cms .panels {grid-template-columns: 1fr;}
+  .cms .kpis {grid-template-columns: 1fr 1fr; gap: 0 12px;}
+}

@@ -1,4 +1,4 @@
-import type { AdminEvent, AdminMember, AdminPartner, AdminProject, AdminReview, AdminUser, ApplicationStatus, PartnerApplication, ReviewStatus } from "@/types";
+import type { AdminInsights, AdminEvent, AdminMember, AdminPartner, AdminProject, AdminReview, AdminUser, ApplicationStatus, PartnerApplication, ReviewStatus } from "@/types";
 import { safetyFetchApi } from "@/lib/api";
 import { BASE_URL } from "./client";
 
@@ -34,6 +34,8 @@ export const admin = {
     await write("POST", "/auth/logout");
     csrf = null;
   },
+
+  insights: () => call<AdminInsights>("/admin/insights"),
 
   events: () => call<AdminEvent[]>("/events"),
   saveEvent: (form: FormData, id?: string) => (id ? write<AdminEvent>("PUT", `/events/${id}`, form) : write<AdminEvent>("POST", "/events", form)),

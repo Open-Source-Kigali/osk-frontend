@@ -74,6 +74,8 @@ export type {
   AdminReview,
   PartnerApplication,
   AdminSection,
+  AdminInsights,
+  TrafficDay,
   AdminEvent,
   AdminProject,
   AdminMember,

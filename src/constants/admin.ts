@@ -16,4 +16,3 @@ export const EVENT_MODES = ["in-person", "virtual", "hybrid"] as const;
 export const EVENT_CATEGORIES = ["meetup", "workshop", "hackathon", "session", "talk"] as const;
 export const PROJECT_STATUSES = ["active", "paused", "archived"] as const;
 
-export const GREETINGS = ["Ship it", "Main is green", "No merge conflicts today", "Fresh coffee, fresh commits", "LGTM so far"];
