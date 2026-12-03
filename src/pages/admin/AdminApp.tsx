@@ -10,6 +10,8 @@ import Events from "./sections/Events";
 import Projects from "./sections/Projects";
 import Reviews from "./sections/Reviews";
 import Applications from "./sections/Applications";
+import Members from "./sections/Members";
+import Partners from "./sections/Partners";
 import "./admin.css";
 
 type Session = { status: "checking" } | { status: "out" } | { status: "in"; user: AdminUser };
@@ -20,8 +22,8 @@ const SECTIONS: Record<AdminSection, (props: { go: (s: AdminSection) => void }) 
   projects: Projects,
   reviews: Reviews,
   applications: Applications,
-  members: Overview,
-  partners: Overview,
+  members: Members,
+  partners: Partners,
 };
 
 function sectionFromHash(): AdminSection {
