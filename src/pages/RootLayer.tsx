@@ -11,14 +11,17 @@ const RootLayer = () => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
   }, [location.pathname])
 
+  // The home page brings its own header and footer.
+  const home = location.pathname === "/"
+
   return (
     <>
-      <MainNavigation />
+      {!home && <MainNavigation />}
       <main key={location.pathname} className="page-fade">
         <Outlet />
       </main>
-      <BackToTop />
-      <Footer />
+      {!home && <BackToTop />}
+      {!home && <Footer />}
     </>
   )
 }
