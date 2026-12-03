@@ -15,13 +15,13 @@ import nestify from "@/assets/ledger/previews/nestify.jpg";
 export const GITHUB_ORG = "Open-Source-Kigali";
 
 export const LEDGER_NAV = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Events", href: "#events" },
-  { label: "Photos", href: "#photos" },
-  { label: "Wall of fame", href: "#hall" },
-  { label: "Partners", href: "#partners" },
-  { label: "FAQ", href: "#faq" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Events", href: "/#events" },
+  { label: "Photos", href: "/#photos" },
+  { label: "Wall of fame", href: "/#hall" },
+  { label: "Partners", href: "/#partners" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const JOIN_CHANNELS = [
@@ -89,8 +89,8 @@ export const JOIN_ROLES = [
 
 export const JOIN_PEOPLE = [
   { title: "Say hello in the chat", detail: "Discord or WhatsApp", href: "#community" },
-  { title: "Come to a Wednesday session", detail: "weekly, evening", href: "#events" },
-  { title: "Meet everyone in Kigali", detail: "monthly meetup", href: "#events" },
+  { title: "Come to a Wednesday session", detail: "weekly, evening", href: "/#events" },
+  { title: "Meet everyone in Kigali", detail: "monthly meetup", href: "/#events" },
 ];
 
 export const JOIN_STEPS = [

@@ -12,7 +12,7 @@ import Project from "./pages/projects/Projects";
 import RootLayer from "./pages/RootLayer";
 import Partners from "./pages/Partners/Partners";
 import Event from "./pages/event/Event";
-const PartnersForm = lazy(() => import("./pages/PartnersForm"));
+const PartnerPage = lazy(() => import("./pages/partner/PartnerPage"));
 const AdminApp = lazy(() => import("./pages/admin/AdminApp"));
 
 const wrap = (Component: ComponentType) => (
@@ -39,7 +39,7 @@ const router = createBrowserRouter([
 			{ path: "/projects", Component: Project },
 			{ path: "/projects/:slug", Component: ProjectDetails },
 			{ path: "/partners", Component: Partners },
-			{ path: "/partnersform", element: wrap(PartnersForm) },
+			{ path: "/partnersform", element: wrap(PartnerPage) },
 		],
 	},
 ]);

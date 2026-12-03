@@ -32,7 +32,7 @@ export default function LedgerHeader({ theme, onToggleTheme }: Props) {
   return (
     <header className={`top${solid || menu ? " solid" : ""}`}>
       <div className="wrap g12">
-        <a href="#" className="cell brand"><BrandMark />Open Source Kigali</a>
+        <a href="/" className="cell brand"><BrandMark />Open Source Kigali</a>
         <nav className="cell menu" aria-label="Sections">
           {LEDGER_NAV.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>

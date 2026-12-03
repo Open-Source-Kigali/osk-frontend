@@ -5,6 +5,8 @@ import Footer from "../components/Footer"
 import BackToTop from "../components/UI/BackToTop"
 import { recordVisit } from "@/api"
 
+const LEDGER_PAGES = new Set(["/", "/partnersform", "/donate"])
+
 const RootLayer = () => {
   const location = useLocation()
 
@@ -13,8 +15,7 @@ const RootLayer = () => {
     recordVisit(location.pathname)
   }, [location.pathname])
 
-  // The home page brings its own header and footer.
-  const home = location.pathname === "/"
+  const home = LEDGER_PAGES.has(location.pathname)
 
   return (
     <>
