@@ -147,7 +147,7 @@ http://localhost:5173
 
 | Variable            | Description              | Required |
 | ------------------- | ------------------------ | -------- |
-| `VITE_API_BASE_URL` | OSK backend API base URL | ✅ Yes   |
+| `VITE_API_BASE_URL` | OSK backend API base URL, including `/api`, with no trailing slash | ✅ Yes   |
 
 ---
 
@@ -220,8 +220,9 @@ for more information.
 
 <div align="center">
 
-### Built with ❤️ by the Open Source Kigali Community
+### Built with ❤️love  by the Open Source Kigali Community
 
 Empowering African developers through open source.
+It also helps young people become more creative developers and encourages innovation.
 
 </div>
