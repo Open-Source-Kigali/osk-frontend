@@ -37,9 +37,9 @@ const HeroSection = () => {
                     <PrimaryButton to={primaryCTALink.social.discord}>
                         Join the community
                     </PrimaryButton>
-                    <SecondaryButton to="/about">Know More About Us</SecondaryButton>
+                    <SecondaryButton to="/about" className="text-white border-white">Know More About Us</SecondaryButton>
                 </div>
-                <div className="flex flex-wrap justify-center md:justify-start items-center gap-6 md:gap-16 mt-16 pt-6">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-6 md:gap-16 mt-16 pt-6">
                     {HERO_STATS.map((stat, index) => (
                         <ScrollAnimatedItem
                             key={stat.label}
