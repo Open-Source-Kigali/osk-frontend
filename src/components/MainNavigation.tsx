@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import { HiHeart } from "react-icons/hi2";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { X } from "lucide-react";
 import LogoImage from "@/assets/Logo/OSK-primary-logo.svg";
@@ -82,7 +83,8 @@ const Navbar = () => {
               }`
             }
           >
-            ❤️ Donate
+            <HiHeart className="w-4 h-4" aria-hidden="true" />
+            Donate
           </NavLink>
         </div>
 
@@ -134,7 +136,8 @@ const Navbar = () => {
             onClick={() => setMobileOpen(false)}
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold border-2 border-primary-colour text-primary-colour hover:bg-primary-colour hover:text-white transition-all duration-200"
           >
-            ❤️ Donate
+            <HiHeart className="w-4 h-4" aria-hidden="true" />
+            Donate
           </NavLink>
 
           {/* CTA button (mobile) */}
