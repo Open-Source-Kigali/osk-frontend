@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HiHeart } from "react-icons/hi2";
 import { Heart, ArrowRight, Check, CreditCard, Phone, Mail, HelpCircle, Shield, ArrowLeft, ChevronDown, ChevronUp, Landmark, MapPin } from "lucide-react";
 import oskLogoWhite from "@/assets/Logo/OSK-primary-logo-1200-400-white.svg";
 import SEO from "@/components/SEO";
@@ -376,7 +377,8 @@ const DonatePage = () => {
                     disabled={!displayAmount || displayAmount <= 0}
                     className="flex items-center justify-center gap-3 w-full py-4 rounded-xl bg-primary-colour hover:bg-[#0993c9] disabled:opacity-50 disabled:hover:scale-100 text-white font-bold text-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group"
                   >
-                    ❤️ Donate ${displayAmount ? displayAmount.toLocaleString() : "—"}{frequency === "monthly" ? "/mo" : ""}
+                    <HiHeart className="w-5 h-5" aria-hidden="true" />
+                    Donate ${displayAmount ? displayAmount.toLocaleString() : "—"}{frequency === "monthly" ? "/mo" : ""}
                     <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
                   </button>
                 </>
@@ -514,7 +516,8 @@ const DonatePage = () => {
                     disabled={!isDetailsValid}
                     className="flex items-center justify-center gap-3 w-full py-4 rounded-xl bg-primary-colour hover:bg-[#0993c9] disabled:opacity-50 disabled:hover:scale-100 text-white font-bold text-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group mt-6"
                   >
-                    ❤️ Continue to Payment
+                    <HiHeart className="w-5 h-5" aria-hidden="true" />
+                    Continue to Payment
                     <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
                   </button>
                 </div>
@@ -619,7 +622,8 @@ const DonatePage = () => {
                     }
                     className="flex items-center justify-center gap-3 w-full py-4 rounded-xl bg-primary-colour hover:bg-[#0993c9] disabled:opacity-50 disabled:hover:scale-100 text-white font-bold text-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] mt-6"
                   >
-                    ❤️ Pay ${displayAmount.toLocaleString()}
+                    <HiHeart className="w-5 h-5" aria-hidden="true" />
+                    Pay ${displayAmount.toLocaleString()}
                   </button>
                 </div>
               )}
